@@ -15,17 +15,13 @@
       color: #f3efe6;
       min-height: 100vh;
     }
-    .font-rpg {
-      font-family: 'Cinzel', serif;
-    }
+    .font-rpg { font-family: 'Cinzel', serif; }
     .rpg-card {
       background: linear-gradient(145deg, rgba(35, 31, 53, 0.95), rgba(22, 19, 34, 0.98));
       border: 1px solid rgba(212, 175, 55, 0.28);
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
     }
-    .rpg-gold-border {
-      border-color: rgba(212, 175, 55, 0.55);
-    }
+    .rpg-gold-border { border-color: rgba(212, 175, 55, 0.55); }
     .xp-bar-fill {
       background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a);
       transition: width 0.4s ease;
@@ -34,25 +30,61 @@
       background: linear-gradient(90deg, #0f766e, #14b8a6, #99f6e4);
       transition: width 0.4s ease;
     }
+
+    /* Cores de Raridade dos Títulos */
+    .rarity-branco {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .rarity-verde {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.5);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .rarity-azul {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(14, 165, 233, 0.14);
+    }
+    .rarity-amarelo {
+      color: #fde047;
+      border-color: rgba(253, 224, 71, 0.6);
+      background: rgba(234, 179, 8, 0.14);
+    }
+    .rarity-roxo {
+      color: #c084fc;
+      border-color: rgba(192, 132, 252, 0.6);
+      background: rgba(168, 85, 247, 0.16);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.18);
+    }
+    .rarity-vermelho-prateado {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(226, 232, 240, 0.18), rgba(185, 28, 28, 0.25));
+      border-color: rgba(248, 113, 113, 0.75);
+      color: #fca5a5;
+      box-shadow: 0 0 14px rgba(248, 113, 113, 0.22), inset 0 0 8px rgba(226, 232, 240, 0.2);
+    }
+    .rarity-vermelho-prateado-text {
+      background: linear-gradient(90deg, #f87171, #f1f5f9, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+    .rarity-dourado {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(254, 240, 138, 0.18), rgba(217, 119, 6, 0.28));
+      border-color: rgba(251, 191, 36, 0.85);
+      color: #fde047;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.28);
+    }
+    .rarity-dourado-text {
+      background: linear-gradient(90deg, #fef08a, #f59e0b, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body class="antialiased">
-
-  <!-- Tela de Erro de Configuração Firebase -->
-  <div id="config-warning" class="hidden min-h-screen flex items-center justify-center p-4">
-    <div class="rpg-card max-w-xl w-full rounded-2xl p-6 border-red-500/50">
-      <h1 class="font-rpg text-2xl text-amber-400 mb-3">⚠️ Configuração do Firebase Pendente</h1>
-      <p class="text-sm text-slate-300 leading-relaxed mb-4">
-        Este aplicativo funciona exclusivamente conectado ao projeto Firebase <strong>997092384207</strong>.
-        Para ativá-lo, abra o arquivo <code class="bg-black/40 px-1.5 py-0.5 rounded text-amber-300">index.html</code>
-        e preencha os campos do objeto <code class="bg-black/40 px-1.5 py-0.5 rounded text-amber-300">firebaseConfig</code>
-        com as credenciais do seu app Web no Console do Firebase.
-      </p>
-      <div class="bg-black/40 rounded-lg p-3 text-xs text-slate-300 font-mono">
-        Console Firebase → Projeto 997092384207 → Configurações do Projeto → Seus apps (Web)
-      </div>
-    </div>
-  </div>
 
   <!-- Tela de Login -->
   <div id="login-screen" class="hidden min-h-screen flex items-center justify-center p-4">
@@ -72,7 +104,7 @@
             id="login-name"
             type="text"
             list="users-datalist"
-            placeholder="Ex: Admin ou teste 1"
+            placeholder="Admin, teste 1, Heitor ou Isabela"
             required
             class="w-full rounded-lg bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
           />
@@ -104,7 +136,7 @@
       </form>
 
       <div class="mt-5 pt-4 border-t border-slate-800 text-xs text-slate-400 text-center">
-        Conectado ao Firebase Auth (Projeto 997092384207)
+        Conectado ao Firebase (rpgtarefas • 997092384207)
       </div>
     </div>
   </div>
@@ -112,7 +144,7 @@
   <!-- Aplicação Principal -->
   <div id="app-screen" class="hidden min-h-screen flex flex-col">
     <!-- Cabeçalho -->
-    <header class="border-b border-amber-500/20 bg-slate-950/80 backdrop-blur sticky top-0 z-30">
+    <header class="border-b border-amber-500/20 bg-slate-950/85 backdrop-blur sticky top-0 z-30">
       <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class="text-2xl">⚔️</span>
@@ -123,13 +155,16 @@
         </div>
 
         <div class="flex items-center gap-3">
+          <div id="header-avatar-wrap"></div>
           <div class="text-right">
             <div class="text-sm font-semibold text-white flex items-center gap-1.5 justify-end">
-              <span id="header-user-avatar"></span>
               <span id="header-user-name"></span>
               <span id="header-user-role" class="text-[10px] px-2 py-0.5 rounded-full uppercase font-bold"></span>
             </div>
-            <div class="text-xs text-amber-300" id="header-user-xp">0 XP total</div>
+            <div class="flex items-center justify-end gap-2 mt-0.5">
+              <span id="header-user-title"></span>
+              <span class="text-xs text-amber-300" id="header-user-xp">0 XP</span>
+            </div>
           </div>
           <button
             id="logout-btn"
@@ -141,10 +176,11 @@
       </div>
 
       <!-- Navegação de Abas -->
-      <nav class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto pb-0">
+      <nav class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto">
         <button data-tab="profile" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">🛡️ Perfil</button>
         <button data-tab="tasks" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">📜 Tarefas</button>
         <button data-tab="completed" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">✅ Concluídos</button>
+        <button data-tab="achievements" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">🏆 Conquistas</button>
         <button data-tab="stats" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">📊 Estatísticas</button>
         <button data-tab="admin" id="admin-tab-btn" class="hidden tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">⚙️ Cadastro</button>
       </nav>
@@ -152,21 +188,51 @@
 
     <!-- Conteúdo -->
     <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
-      <!-- ABA 1: PERFIL RPG -->
       <section id="tab-profile" class="tab-content space-y-6"></section>
-
-      <!-- ABA 2: TAREFAS DIÁRIAS -->
       <section id="tab-tasks" class="tab-content hidden space-y-4"></section>
-
-      <!-- ABA 3: CONCLUÍDOS E PENDENTES -->
       <section id="tab-completed" class="tab-content hidden space-y-6"></section>
-
-      <!-- ABA 4: ESTATÍSTICAS E RANKING -->
+      <section id="tab-achievements" class="tab-content hidden space-y-6"></section>
       <section id="tab-stats" class="tab-content hidden space-y-6"></section>
-
-      <!-- ABA 5: CADASTRO (ADMIN) -->
       <section id="tab-admin" class="tab-content hidden space-y-6"></section>
     </main>
+  </div>
+
+  <!-- Modal de Alterar Imagem de Perfil -->
+  <div id="avatar-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rpg-card w-full max-w-md rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-rpg text-lg text-amber-300">Alterar Imagem de Perfil</h3>
+        <button id="close-avatar-modal" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <div id="avatar-modal-preview"></div>
+        <span class="text-xs text-slate-400">Pré-visualização</span>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Enviar imagem do dispositivo</label>
+        <input id="avatar-file-input" type="file" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500/20 file:text-amber-300 hover:file:bg-amber-500/30 cursor-pointer" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Ou colar URL da imagem</label>
+        <div class="flex gap-2">
+          <input id="avatar-url-input" type="url" placeholder="https://..." class="flex-1 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+          <button id="avatar-url-apply" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-amber-300">Aplicar</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Ou escolher Avatar RPG</label>
+        <div id="avatar-emoji-grid" class="grid grid-cols-6 gap-2"></div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <button id="cancel-avatar-btn" type="button" class="px-4 py-2 rounded-lg border border-slate-700 text-xs text-slate-300 hover:text-white">Cancelar</button>
+        <button id="save-avatar-btn" type="button" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">Salvar Imagem</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast de Feedback -->
@@ -187,60 +253,104 @@
       addDoc,
       updateDoc,
       deleteDoc,
+      setDoc,
       onSnapshot,
-      writeBatch,
-      increment,
+      runTransaction,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // 1. CONFIGURAÇÃO DO FIREBASE (PROJETO Nº 997092384207)
-    // Substitua os valores abaixo pelos dados do seu App Web no Console Firebase
+    // 1. CONFIGURAÇÃO DO FIREBASE (PROJETO rpgtarefas • 997092384207)
     // =========================================================================
-const firebaseConfig = {
-  apiKey: "AIzaSyB4YjQdJVmMrmlrSZbCpi7rUtinrJM5qcU",
-  authDomain: "rpgtarefas.firebaseapp.com",
-  projectId: "rpgtarefas",
-  storageBucket: "rpgtarefas.firebasestorage.app",
-  messagingSenderId: "997092384207",
-  appId: "1:997092384207:web:ab06583d481e77ed5546ba",
-  measurementId: "G-SEB5B4PWJ6"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyB4YjQdJVmMrmlrSZbCpi7rUtinrJM5qcU",
+      authDomain: "rpgtarefas.firebaseapp.com",
+      projectId: "rpgtarefas",
+      storageBucket: "rpgtarefas.firebasestorage.app",
+      messagingSenderId: "997092384207",
+      appId: "1:997092384207:web:ab06583d481e77ed5546ba",
+      measurementId: "G-SEB5B4PWJ6"
+    };
 
     // =========================================================================
-    // 2. CONFIGURAÇÃO DOS USUÁRIOS E PERFIS NO CÓDIGO
-    // Adicione futuros usuários aqui, vinculados aos emails do Firebase Auth
+    // 2. USUÁRIOS CONFIGURADOS NO SISTEMA (COM GÊNERO)
     // =========================================================================
     const USERS_CONFIG = [
-      {
-        name: "Admin",
-        email: "admin@hotmail.com",
-        role: "admin",
-        avatar: "🛡️",
-        rpgClass: "Mestre da Guilda"
-      },
-      {
-        name: "teste 1",
-        email: "teste1@hotmail.com",
-        role: "user",
-        avatar: "⚔️",
-        rpgClass: "Aventureiro"
-      }
+      { name: "Admin", email: "admin@hotmail.com", role: "admin", gender: "M", avatar: "🛡️" },
+      { name: "teste 1", email: "teste1@hotmail.com", role: "user", gender: "M", avatar: "⚔️" },
+      { name: "Heitor", email: "heitor@hotmail.com", role: "user", gender: "M", avatar: "🏹" },
+      { name: "Isabela", email: "isabela@hotmail.com", role: "user", gender: "F", avatar: "🧙‍♀️" }
     ];
 
     const DAYS_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+    const AVATAR_EMOJIS = ["🛡️", "⚔️", "🧙", "🧙‍♀️", "🏹", "👑", "🐉", "🦊", "🧝", "🧝‍♀️", "🌟", "🔥"];
 
-    // Verifica se o Firebase foi configurado
-    const isConfigured =
-      firebaseConfig.apiKey &&
-      !firebaseConfig.apiKey.includes("COLE_SUA") &&
-      firebaseConfig.projectId &&
-      !firebaseConfig.projectId.includes("SEU_PROJECT");
+    // =========================================================================
+    // 3. CATÁLOGO DE RARIDADES, TÍTULOS E CONQUISTAS EXTRAS
+    // =========================================================================
+    const RARITY_META = {
+      "branco": { label: "Comum", badgeClass: "rarity-branco", textClass: "text-white" },
+      "verde": { label: "Incomum", badgeClass: "rarity-verde", textClass: "text-emerald-400" },
+      "azul": { label: "Raro", badgeClass: "rarity-azul", textClass: "text-sky-400" },
+      "amarelo": { label: "Especial", badgeClass: "rarity-amarelo", textClass: "text-yellow-300" },
+      "roxo": { label: "Épico", badgeClass: "rarity-roxo", textClass: "text-purple-400" },
+      "vermelho-prateado": { label: "Mítico", badgeClass: "rarity-vermelho-prateado", textClass: "rarity-vermelho-prateado-text" },
+      "dourado": { label: "Lendário", badgeClass: "rarity-dourado", textClass: "rarity-dourado-text" }
+    };
 
-    if (!isConfigured) {
-      document.getElementById("config-warning").classList.remove("hidden");
-      throw new Error("Firebase não configurado.");
-    }
+    // Todos os títulos disponíveis (24 títulos)
+    const TITLES_CATALOG = [
+      // Inicial
+      { id: "iniciante", category: "Inicial", labelM: "Iniciante", labelF: "Iniciante", rarity: "branco", desc: "Título inicial de todo aventureiro", check: () => true },
+
+      // Nível Total
+      { id: "total_2", category: "Nível Total", labelM: "Aprendiz", labelF: "Aprendiz", rarity: "branco", desc: "Alcance o Nível Total 2", check: (ctx) => ctx.totalLevel >= 2 },
+      { id: "total_3", category: "Nível Total", labelM: "Aventureiro", labelF: "Aventureira", rarity: "verde", desc: "Alcance o Nível Total 3", check: (ctx) => ctx.totalLevel >= 3 },
+      { id: "total_4", category: "Nível Total", labelM: "Dedicado", labelF: "Dedicada", rarity: "verde", desc: "Alcance o Nível Total 4", check: (ctx) => ctx.totalLevel >= 4 },
+      { id: "total_5", category: "Nível Total", labelM: "Guerreiro", labelF: "Guerreira", rarity: "azul", desc: "Alcance o Nível Total 5", check: (ctx) => ctx.totalLevel >= 5 },
+      { id: "total_6", category: "Nível Total", labelM: "Mago", labelF: "Maga", rarity: "azul", desc: "Alcance o Nível Total 6", check: (ctx) => ctx.totalLevel >= 6 },
+      { id: "total_7", category: "Nível Total", labelM: "Cavaleiro", labelF: "Cavaleira", rarity: "azul", desc: "Alcance o Nível Total 7", check: (ctx) => ctx.totalLevel >= 7 },
+      { id: "total_8", category: "Nível Total", labelM: "Arqueiro", labelF: "Arqueira", rarity: "azul", desc: "Alcance o Nível Total 8", check: (ctx) => ctx.totalLevel >= 8 },
+      { id: "total_9", category: "Nível Total", labelM: "Resolvedor", labelF: "Resolvedora", rarity: "roxo", desc: "Alcance o Nível Total 9", check: (ctx) => ctx.totalLevel >= 9 },
+      { id: "total_10", category: "Nível Total", labelM: "Líder", labelF: "Líder", rarity: "roxo", desc: "Alcance o Nível Total 10", check: (ctx) => ctx.totalLevel >= 10 },
+      { id: "total_15", category: "Nível Total", labelM: "Supremo", labelF: "Suprema", rarity: "roxo", desc: "Alcance o Nível Total 15", check: (ctx) => ctx.totalLevel >= 15 },
+      { id: "total_20", category: "Nível Total", labelM: "Brilhante", labelF: "Brilhante", rarity: "vermelho-prateado", desc: "Alcance o Nível Total 20", check: (ctx) => ctx.totalLevel >= 20 },
+      { id: "total_30", category: "Nível Total", labelM: "Estrela", labelF: "Estrela", rarity: "dourado", desc: "Alcance o Nível Total 30", check: (ctx) => ctx.totalLevel >= 30 },
+
+      // Nível Mensal
+      { id: "mensal_2", category: "Nível Mensal", labelM: "Aldeão", labelF: "Aldeã", rarity: "branco", desc: "Alcance o Nível Mensal 2", check: (ctx) => ctx.maxMonthlyLevel >= 2 },
+      { id: "mensal_3", category: "Nível Mensal", labelM: "Veterano", labelF: "Veterana", rarity: "verde", desc: "Alcance o Nível Mensal 3", check: (ctx) => ctx.maxMonthlyLevel >= 3 },
+      { id: "mensal_4", category: "Nível Mensal", labelM: "Maestro", labelF: "Maestrina", rarity: "verde", desc: "Alcance o Nível Mensal 4", check: (ctx) => ctx.maxMonthlyLevel >= 4 },
+      { id: "mensal_5", category: "Nível Mensal", labelM: "Faz tudo", labelF: "Faz tudo", rarity: "azul", desc: "Alcance o Nível Mensal 5", check: (ctx) => ctx.countMonthLv5 >= 1 },
+      { id: "mensal_5_2x", category: "Nível Mensal", labelM: "Super Faz tudo", labelF: "Super Faz tudo", rarity: "dourado", desc: "Alcance o Nível Mensal 5 em 2 meses diferentes", check: (ctx) => ctx.countMonthLv5 >= 2 },
+      { id: "mensal_7", category: "Nível Mensal", labelM: "Épico", labelF: "Épica", rarity: "azul", desc: "Alcance o Nível Mensal 7", check: (ctx) => ctx.countMonthLv7 >= 1 },
+      { id: "mensal_7_2x", category: "Nível Mensal", labelM: "Super Épico", labelF: "Super Épica", rarity: "vermelho-prateado", desc: "Alcance o Nível Mensal 7 em 2 meses diferentes", check: (ctx) => ctx.countMonthLv7 >= 2 },
+      { id: "mensal_8", category: "Nível Mensal", labelM: "Mestre", labelF: "Mestra", rarity: "roxo", desc: "Alcance o Nível Mensal 8", check: (ctx) => ctx.maxMonthlyLevel >= 8 },
+      { id: "mensal_9", category: "Nível Mensal", labelM: "Expert", labelF: "Expert", rarity: "roxo", desc: "Alcance o Nível Mensal 9", check: (ctx) => ctx.maxMonthlyLevel >= 9 },
+      { id: "mensal_10", category: "Nível Mensal", labelM: "Herói", labelF: "Heroína", rarity: "vermelho-prateado", desc: "Alcance o Nível Mensal 10", check: (ctx) => ctx.countMonthLv10 >= 1 },
+      { id: "mensal_10_3x", category: "Nível Mensal", labelM: "Super Herói", labelF: "Super Heroína", rarity: "dourado", desc: "Alcance o Nível Mensal 10 em 3 meses diferentes", check: (ctx) => ctx.countMonthLv10 >= 3 }
+    ];
+
+    // Conquistas Extras (desbloqueadas apenas 1x cada)
+    const ACHIEVEMENTS_CATALOG = [
+      { id: "tasks_10", name: "Primeiros Passos", desc: "Conclua 10 tarefas", badge: "🥉", points: 5, progress: (ctx) => [Math.min(ctx.totalTasks, 10), 10], check: (ctx) => ctx.totalTasks >= 10 },
+      { id: "tasks_50", name: "Mãos à Obra", desc: "Conclua 50 tarefas", badge: "🥈", points: 15, progress: (ctx) => [Math.min(ctx.totalTasks, 50), 50], check: (ctx) => ctx.totalTasks >= 50 },
+      { id: "tasks_100", name: "Centurião do Lar", desc: "Conclua 100 tarefas", badge: "🥇", points: 30, progress: (ctx) => [Math.min(ctx.totalTasks, 100), 100], check: (ctx) => ctx.totalTasks >= 100 },
+
+      { id: "mlv_5_1x", name: "Força Mensal", desc: "Chegue ao nível 5 mensal", badge: "💠", points: 30, progress: (ctx) => [Math.min(ctx.countMonthLv5, 1), 1], check: (ctx) => ctx.countMonthLv5 >= 1 },
+      { id: "mlv_7_1x", name: "Brilho Mensal", desc: "Chegue ao nível 7 mensal", badge: "🔷", points: 50, progress: (ctx) => [Math.min(ctx.countMonthLv7, 1), 1], check: (ctx) => ctx.countMonthLv7 >= 1 },
+      { id: "mlv_10_1x", name: "Lenda do Mês", desc: "Chegue ao nível 10 mensal", badge: "👑", points: 100, progress: (ctx) => [Math.min(ctx.countMonthLv10, 1), 1], check: (ctx) => ctx.countMonthLv10 >= 1 },
+
+      { id: "mlv_5_2x", name: "Constância de Ferro", desc: "Chegue ao nível 5 mensal por 2 vezes", badge: "⚡", points: 50, progress: (ctx) => [Math.min(ctx.countMonthLv5, 2), 2], check: (ctx) => ctx.countMonthLv5 >= 2 },
+      { id: "mlv_5_3x", name: "Pilar da Guilda", desc: "Chegue ao nível 5 mensal 3 vezes", badge: "🔱", points: 50, progress: (ctx) => [Math.min(ctx.countMonthLv5, 3), 3], check: (ctx) => ctx.countMonthLv5 >= 3 },
+      { id: "mlv_10_2x", name: "Bicampeão Mensal", desc: "Chegue ao nível 10 mensal por 2 vezes", badge: "🌟", points: 100, progress: (ctx) => [Math.min(ctx.countMonthLv10, 2), 2], check: (ctx) => ctx.countMonthLv10 >= 2 },
+      { id: "mlv_10_5x", name: "Divindade do Lar", desc: "Chegue ao nível 10 mensal por 5 vezes", badge: "🐉", points: 200, progress: (ctx) => [Math.min(ctx.countMonthLv10, 5), 5], check: (ctx) => ctx.countMonthLv10 >= 5 },
+
+      { id: "titles_5", name: "Colecionador Iniciante", desc: "Desbloqueie 5 títulos", badge: "🏷️", points: 5, progress: (ctx) => [Math.min(ctx.unlockedTitlesCount, 5), 5], check: (ctx) => ctx.unlockedTitlesCount >= 5 },
+      { id: "titles_10", name: "Colecionador Experiente", desc: "Desbloqueie 10 títulos", badge: "🎖️", points: 10, progress: (ctx) => [Math.min(ctx.unlockedTitlesCount, 10), 10], check: (ctx) => ctx.unlockedTitlesCount >= 10 },
+      { id: "titles_20", name: "Mestre dos Títulos", desc: "Desbloqueie 20 títulos", badge: "🏵️", points: 20, progress: (ctx) => [Math.min(ctx.unlockedTitlesCount, 20), 20], check: (ctx) => ctx.unlockedTitlesCount >= 20 },
+      { id: "titles_all", name: "Soberano Supremo", desc: `Desbloqueie todos os ${TITLES_CATALOG.length} títulos`, badge: "🏆", points: 50, progress: (ctx) => [Math.min(ctx.unlockedTitlesCount, TITLES_CATALOG.length), TITLES_CATALOG.length], check: (ctx) => ctx.unlockedTitlesCount >= TITLES_CATALOG.length }
+    ];
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -248,23 +358,25 @@ const firebaseConfig = {
 
     // Estado Global
     const state = {
-      currentUser: null, // item de USERS_CONFIG + uid
+      currentUser: null,
       activeTab: "profile",
       tasks: [],
       completions: [],
-      profiles: {}, // email -> { totalPoints, ... }
+      profiles: {}, // email(lower) -> doc
       editingTaskId: null,
       completedFilters: {
-        period: "day", // day | week | month | year
-        profile: "all", // all | email
+        period: "day",
+        profile: "all",
         dayDate: getLocalDateKey(new Date())
       },
-      rankingPeriod: "monthly", // daily | weekly | monthly | total
-      unsubscribers: []
+      rankingPeriod: "monthly",
+      unsubscribers: [],
+      syncingAchievements: false,
+      modalAvatarDraft: { photoData: "", avatarEmoji: "🛡️" }
     };
 
     // =========================================================================
-    // UTILITÁRIOS DE DATA, SEGURANÇA E CÁLCULO DE RPG
+    // UTILITÁRIOS
     // =========================================================================
     function escapeHtml(str) {
       return String(str ?? "")
@@ -294,7 +406,7 @@ const firebaseConfig = {
 
     function getStartOfWeek(date = new Date()) {
       const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-      d.setDate(d.getDate() - d.getDay()); // Domingo
+      d.setDate(d.getDate() - d.getDay());
       d.setHours(0, 0, 0, 0);
       return d;
     }
@@ -314,13 +426,8 @@ const firebaseConfig = {
 
     function formatDateTimeBR(isoString) {
       if (!isoString) return "-";
-      const d = new Date(isoString);
-      return d.toLocaleString("pt-BR", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
+      return new Date(isoString).toLocaleString("pt-BR", {
+        day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
       });
     }
 
@@ -330,10 +437,6 @@ const firebaseConfig = {
       return `${d}/${m}/${y}`;
     }
 
-    // Fórmula de Nível RPG:
-    // Nível 1 -> precisa de 100 pontos
-    // Nível 2 -> precisa de 100 + 2 * 10 = 120 pontos
-    // Nível 3 -> precisa de 100 + 3 * 10 = 130 pontos
     function xpRequiredForLevel(level) {
       if (level <= 1) return 100;
       return 100 + level * 10;
@@ -342,7 +445,6 @@ const firebaseConfig = {
     function calculateLevelData(totalXP, maxLevel = Infinity) {
       let level = 1;
       let remaining = Math.max(0, Number(totalXP) || 0);
-
       while (level < maxLevel) {
         const needed = xpRequiredForLevel(level);
         if (remaining >= needed) {
@@ -352,12 +454,10 @@ const firebaseConfig = {
           break;
         }
       }
-
       const isMax = level >= maxLevel;
       const neededForNext = isMax ? xpRequiredForLevel(maxLevel - 1) : xpRequiredForLevel(level);
       const currentXP = isMax ? neededForNext : remaining;
       const progressPercent = isMax ? 100 : Math.min(100, Math.round((currentXP / neededForNext) * 100));
-
       return { level, currentXP, neededForNext, progressPercent, isMax, totalXP };
     }
 
@@ -370,6 +470,34 @@ const firebaseConfig = {
       return USERS_CONFIG.find(u => u.name.toLowerCase() === normalized);
     }
 
+    function getTitleText(titleObj, gender) {
+      return gender === "F" ? titleObj.labelF : titleObj.labelM;
+    }
+
+    function renderAvatarHTML(userCfg, sizeClass = "w-10 h-10 text-xl") {
+      const prof = state.profiles[userCfg.email.toLowerCase()] || {};
+      if (prof.photoData) {
+        return `<img src="${escapeHtml(prof.photoData)}" alt="${escapeHtml(userCfg.name)}" class="${sizeClass} rounded-full object-cover border-2 border-amber-400/60 shrink-0" />`;
+      }
+      const emoji = prof.avatarEmoji || userCfg.avatar;
+      return `<div class="${sizeClass} rounded-full bg-amber-500/15 border-2 border-amber-400/50 flex items-center justify-center shrink-0">${emoji}</div>`;
+    }
+
+    function renderTitleBadgeHTML(userCfg, extraClass = "text-[11px] px-2 py-0.5") {
+      const prof = state.profiles[userCfg.email.toLowerCase()] || {};
+      const titleId = prof.selectedTitleId || "iniciante";
+      const titleObj = TITLES_CATALOG.find(t => t.id === titleId) || TITLES_CATALOG[0];
+      const rarity = RARITY_META[titleObj.rarity] || RARITY_META.branco;
+      const label = getTitleText(titleObj, userCfg.gender);
+      const isGradientText = titleObj.rarity === "dourado" || titleObj.rarity === "vermelho-prateado";
+
+      return `
+        <span class="inline-flex items-center rounded-full border font-semibold ${rarity.badgeClass} ${extraClass}">
+          <span class="${isGradientText ? rarity.textClass : ""}">${escapeHtml(label)}</span>
+        </span>
+      `;
+    }
+
     function showToast(msg, isError = false) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -378,7 +506,7 @@ const firebaseConfig = {
       }`;
       el.classList.remove("hidden");
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 3500);
     }
 
     // =========================================================================
@@ -414,7 +542,7 @@ const firebaseConfig = {
         await signInWithEmailAndPassword(auth, userConfig.email, password);
         document.getElementById("login-password").value = "";
       } catch (err) {
-        errorBox.textContent = "Falha no login: verifique a senha ou se a conta existe no Firebase Auth.";
+        errorBox.textContent = "Falha no login: verifique a senha ou se a conta foi criada no Firebase Auth.";
         errorBox.classList.remove("hidden");
       } finally {
         btn.disabled = false;
@@ -439,7 +567,7 @@ const firebaseConfig = {
       const cfg = getUserByEmail(firebaseUser.email);
       if (!cfg) {
         await signOut(auth);
-        alert("Este e-mail autenticado no Firebase não está vinculado a um perfil no código do sistema.");
+        alert("Este e-mail autenticado no Firebase não está vinculado a um perfil no sistema.");
         return;
       }
 
@@ -470,7 +598,8 @@ const firebaseConfig = {
         state.completions = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => new Date(b.completedAt || 0) - new Date(a.completedAt || 0));
-        updateHeaderXP();
+        syncCurrentUserAchievementsAndTitles();
+        updateHeader();
         renderActiveTab();
       });
 
@@ -480,7 +609,8 @@ const firebaseConfig = {
           map[d.id.toLowerCase()] = d.data();
         });
         state.profiles = map;
-        updateHeaderXP();
+        syncCurrentUserAchievementsAndTitles();
+        updateHeader();
         renderActiveTab();
       });
 
@@ -488,12 +618,12 @@ const firebaseConfig = {
     }
 
     // =========================================================================
-    // MÉTRICAS E CÁLCULOS
+    // CÁLCULOS DE ESTATÍSTICAS, TÍTULOS E CONQUISTAS
     // =========================================================================
     function getUserStats(email) {
       const now = new Date();
       const todayKey = getLocalDateKey(now);
-      const monthKey = getLocalMonthKey(now);
+      const currentMonthKey = getLocalMonthKey(now);
       const weekStart = getStartOfWeek(now);
       const weekEnd = getEndOfWeek(now);
 
@@ -504,14 +634,17 @@ const firebaseConfig = {
       let dailyCount = 0, dailyPoints = 0;
       let weeklyCount = 0, weeklyPoints = 0;
       let monthlyCount = 0, monthlyPoints = 0;
-      let totalCount = 0, totalPointsFromLogs = 0;
+      let totalCount = 0, taskPoints = 0;
+      const pointsByMonth = {};
 
       for (const c of userCompletions) {
         const pts = Number(c.points) || 0;
         const cDate = new Date(c.completedAt);
+        const mk = c.monthKey || getLocalMonthKey(cDate);
 
         totalCount++;
-        totalPointsFromLogs += pts;
+        taskPoints += pts;
+        pointsByMonth[mk] = (pointsByMonth[mk] || 0) + pts;
 
         if (c.dateKey === todayKey) {
           dailyCount++;
@@ -521,24 +654,139 @@ const firebaseConfig = {
           weeklyCount++;
           weeklyPoints += pts;
         }
-        if (c.monthKey === monthKey) {
+        if (mk === currentMonthKey) {
           monthlyCount++;
           monthlyPoints += pts;
         }
       }
 
-      // Pontuação total acumulada do perfil (persistida em profiles/{email}, com fallback aos logs)
-      const profileDoc = state.profiles[email.toLowerCase()];
-      const totalPoints = profileDoc && typeof profileDoc.totalPoints === "number"
-        ? profileDoc.totalPoints
-        : totalPointsFromLogs;
+      // Contagem de meses em que atingiu níveis mensais específicos
+      let maxMonthlyLevel = 1;
+      let countMonthLv5 = 0;
+      let countMonthLv7 = 0;
+      let countMonthLv10 = 0;
+
+      Object.values(pointsByMonth).forEach(mPts => {
+        const mLvl = calculateLevelData(mPts, 10).level;
+        if (mLvl > maxMonthlyLevel) maxMonthlyLevel = mLvl;
+        if (mLvl >= 5) countMonthLv5++;
+        if (mLvl >= 7) countMonthLv7++;
+        if (mLvl >= 10) countMonthLv10++;
+      });
+
+      const prof = state.profiles[email.toLowerCase()] || {};
+      const claimed = prof.claimedAchievements || {};
+      const achievementPoints = Object.values(claimed).reduce((acc, item) => acc + (Number(item.points) || 0), 0);
+      const totalPoints = taskPoints + achievementPoints;
 
       return {
         dailyCount, dailyPoints,
         weeklyCount, weeklyPoints,
         monthlyCount, monthlyPoints,
-        totalCount, totalPoints
+        totalCount, taskPoints, achievementPoints, totalPoints,
+        maxMonthlyLevel, countMonthLv5, countMonthLv7, countMonthLv10
       };
+    }
+
+    function evaluateProgressContext(email, extraPoints = 0) {
+      const s = getUserStats(email);
+      const prof = state.profiles[email.toLowerCase()] || {};
+      const totalLevel = calculateLevelData(s.totalPoints + extraPoints, Infinity).level;
+      const previouslyUnlocked = new Set(prof.unlockedTitles || ["iniciante"]);
+
+      const baseCtx = {
+        totalTasks: s.totalCount,
+        totalLevel,
+        maxMonthlyLevel: s.maxMonthlyLevel,
+        countMonthLv5: s.countMonthLv5,
+        countMonthLv7: s.countMonthLv7,
+        countMonthLv10: s.countMonthLv10
+      };
+
+      const unlockedTitlesSet = new Set(previouslyUnlocked);
+      TITLES_CATALOG.forEach(t => {
+        if (t.check(baseCtx)) unlockedTitlesSet.add(t.id);
+      });
+
+      return {
+        ...baseCtx,
+        unlockedTitlesSet,
+        unlockedTitlesCount: unlockedTitlesSet.size
+      };
+    }
+
+    async function syncCurrentUserAchievementsAndTitles() {
+      if (!state.currentUser || state.syncingAchievements) return;
+      const email = state.currentUser.email.toLowerCase();
+      const profRef = doc(db, "profiles", email);
+      const currentProf = state.profiles[email] || {};
+      const claimed = { ...(currentProf.claimedAchievements || {}) };
+
+      // Resolve em cascata (caso pontos extras desbloqueiem novo nível e título)
+      let extraPoints = 0;
+      const newlyClaimed = [];
+      let ctx = evaluateProgressContext(email, 0);
+
+      for (let pass = 0; pass < 4; pass++) {
+        let unlockedInPass = false;
+        ctx = evaluateProgressContext(email, extraPoints);
+        for (const ach of ACHIEVEMENTS_CATALOG) {
+          if (!claimed[ach.id] && ach.check(ctx)) {
+            claimed[ach.id] = { points: ach.points, unlockedAt: new Date().toISOString() };
+            extraPoints += ach.points;
+            newlyClaimed.push(ach);
+            unlockedInPass = true;
+          }
+        }
+        if (!unlockedInPass) break;
+      }
+
+      const finalStats = getUserStats(email);
+      const expectedTotalPoints = finalStats.taskPoints + Object.values(claimed).reduce((a, b) => a + (Number(b.points) || 0), 0);
+      const prevTitles = currentProf.unlockedTitles || [];
+      const finalTitles = [...ctx.unlockedTitlesSet];
+      const titlesChanged = finalTitles.some(id => !prevTitles.includes(id));
+
+      if (newlyClaimed.length === 0 && !titlesChanged && currentProf.totalPoints === expectedTotalPoints && currentProf.selectedTitleId) {
+        return;
+      }
+
+      state.syncingAchievements = true;
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(profRef);
+          const data = snap.exists() ? snap.data() : {};
+          const txClaimed = { ...(data.claimedAchievements || {}) };
+          const txTitles = new Set(data.unlockedTitles || ["iniciante"]);
+          finalTitles.forEach(id => txTitles.add(id));
+
+          newlyClaimed.forEach(ach => {
+            if (!txClaimed[ach.id]) {
+              txClaimed[ach.id] = { points: ach.points, unlockedAt: new Date().toISOString() };
+            }
+          });
+
+          const txAchPoints = Object.values(txClaimed).reduce((a, b) => a + (Number(b.points) || 0), 0);
+          tx.set(profRef, {
+            name: state.currentUser.name,
+            email,
+            claimedAchievements: txClaimed,
+            unlockedTitles: [...txTitles],
+            selectedTitleId: data.selectedTitleId || "iniciante",
+            totalPoints: finalStats.taskPoints + txAchPoints,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        });
+
+        if (newlyClaimed.length > 0) {
+          const totalBonus = newlyClaimed.reduce((sum, a) => sum + a.points, 0);
+          showToast(`🏆 Conquista desbloqueada: ${newlyClaimed.map(a => a.name).join(", ")} (+${totalBonus} XP)!`);
+        }
+      } catch (err) {
+        console.error("Erro ao sincronizar conquistas:", err);
+      } finally {
+        state.syncingAchievements = false;
+      }
     }
 
     function getMonthlyRankPosition(email) {
@@ -550,36 +798,29 @@ const firebaseConfig = {
     }
 
     function updateHeader() {
+      if (!state.currentUser) return;
       const u = state.currentUser;
-      document.getElementById("header-user-avatar").textContent = u.avatar;
+      const stats = getUserStats(u.email);
+
+      document.getElementById("header-avatar-wrap").innerHTML = renderAvatarHTML(u, "w-10 h-10 text-xl");
       document.getElementById("header-user-name").textContent = u.name;
+      document.getElementById("header-user-title").innerHTML = renderTitleBadgeHTML(u, "text-[10px] px-2 py-0.5");
+      document.getElementById("header-user-xp").textContent = `${stats.totalPoints} XP`;
+
       const roleBadge = document.getElementById("header-user-role");
       roleBadge.textContent = u.role === "admin" ? "Admin" : "Usuário";
       roleBadge.className = `text-[10px] px-2 py-0.5 rounded-full uppercase font-bold ${
         u.role === "admin" ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-sky-500/20 text-sky-300 border border-sky-500/40"
       }`;
       document.getElementById("header-date-label").textContent = new Date().toLocaleDateString("pt-BR", {
-        weekday: "long",
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
+        weekday: "long", day: "2-digit", month: "long", year: "numeric"
       });
-      updateHeaderXP();
-    }
-
-    function updateHeaderXP() {
-      if (!state.currentUser) return;
-      const stats = getUserStats(state.currentUser.email);
-      document.getElementById("header-user-xp").textContent = `${stats.totalPoints} XP total`;
     }
 
     function setupAdminVisibility() {
       const adminBtn = document.getElementById("admin-tab-btn");
-      if (state.currentUser?.role === "admin") {
-        adminBtn.classList.remove("hidden");
-      } else {
-        adminBtn.classList.add("hidden");
-      }
+      if (state.currentUser?.role === "admin") adminBtn.classList.remove("hidden");
+      else adminBtn.classList.add("hidden");
     }
 
     // =========================================================================
@@ -602,7 +843,6 @@ const firebaseConfig = {
         btn.classList.toggle("border-transparent", !active);
         btn.classList.toggle("text-slate-400", !active);
       });
-
       document.querySelectorAll(".tab-content").forEach(sec => sec.classList.add("hidden"));
       document.getElementById(`tab-${tab}`).classList.remove("hidden");
       renderActiveTab();
@@ -614,10 +854,107 @@ const firebaseConfig = {
         case "profile": renderProfileTab(); break;
         case "tasks": renderTasksTab(); break;
         case "completed": renderCompletedTab(); break;
+        case "achievements": renderAchievementsTab(); break;
         case "stats": renderStatsTab(); break;
         case "admin": renderAdminTab(); break;
       }
     }
+
+    // =========================================================================
+    // MODAL DE IMAGEM DE PERFIL
+    // =========================================================================
+    function openAvatarModal() {
+      const u = state.currentUser;
+      const prof = state.profiles[u.email.toLowerCase()] || {};
+      state.modalAvatarDraft = {
+        photoData: prof.photoData || "",
+        avatarEmoji: prof.avatarEmoji || u.avatar
+      };
+      document.getElementById("avatar-url-input").value = prof.photoData?.startsWith("http") ? prof.photoData : "";
+      document.getElementById("avatar-file-input").value = "";
+      renderAvatarModalPreview();
+
+      const grid = document.getElementById("avatar-emoji-grid");
+      grid.innerHTML = AVATAR_EMOJIS.map(em => `
+        <button type="button" data-emoji="${em}" class="emoji-pick-btn text-2xl p-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-amber-400 transition">
+          ${em}
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".emoji-pick-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.modalAvatarDraft = { photoData: "", avatarEmoji: btn.dataset.emoji };
+          renderAvatarModalPreview();
+        });
+      });
+
+      document.getElementById("avatar-modal").classList.remove("hidden");
+    }
+
+    function renderAvatarModalPreview() {
+      const wrap = document.getElementById("avatar-modal-preview");
+      const { photoData, avatarEmoji } = state.modalAvatarDraft;
+      if (photoData) {
+        wrap.innerHTML = `<img src="${escapeHtml(photoData)}" class="w-24 h-24 rounded-full object-cover border-2 border-amber-400" />`;
+      } else {
+        wrap.innerHTML = `<div class="w-24 h-24 rounded-full bg-amber-500/15 border-2 border-amber-400 flex items-center justify-center text-5xl">${avatarEmoji}</div>`;
+      }
+    }
+
+    document.getElementById("avatar-file-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const size = 180;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          state.modalAvatarDraft.photoData = canvas.toDataURL("image/jpeg", 0.82);
+          renderAvatarModalPreview();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("avatar-url-apply").addEventListener("click", () => {
+      const url = document.getElementById("avatar-url-input").value.trim();
+      if (!url) return;
+      state.modalAvatarDraft.photoData = url;
+      renderAvatarModalPreview();
+    });
+
+    ["close-avatar-modal", "cancel-avatar-btn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => {
+        document.getElementById("avatar-modal").classList.add("hidden");
+      });
+    });
+
+    document.getElementById("save-avatar-btn").addEventListener("click", async () => {
+      const email = state.currentUser.email.toLowerCase();
+      try {
+        await setDoc(doc(db, "profiles", email), {
+          name: state.currentUser.name,
+          email,
+          photoData: state.modalAvatarDraft.photoData,
+          avatarEmoji: state.modalAvatarDraft.avatarEmoji,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        document.getElementById("avatar-modal").classList.add("hidden");
+        showToast("Imagem de perfil atualizada!");
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao salvar imagem de perfil.", true);
+      }
+    });
 
     // =========================================================================
     // ABA 1: PERFIL RPG
@@ -629,17 +966,27 @@ const firebaseConfig = {
       const totalLvl = calculateLevelData(stats.totalPoints, Infinity);
       const monthlyLvl = calculateLevelData(stats.monthlyPoints, 10);
       const monthlyRank = getMonthlyRankPosition(u.email);
+      const ctx = evaluateProgressContext(u.email);
 
       container.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Cartão de Personagem -->
           <div class="rpg-card rounded-2xl p-6 flex flex-col items-center text-center">
-            <div class="w-24 h-24 rounded-full bg-amber-500/15 border-2 border-amber-400/60 flex items-center justify-center text-5xl mb-4 shadow-inner">
-              ${u.avatar}
+            <div class="relative mb-3">
+              ${renderAvatarHTML(u, "w-28 h-28 text-5xl")}
+              <button id="edit-avatar-btn" class="mt-2 text-xs px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 transition">
+                📷 Alterar Foto
+              </button>
             </div>
+
             <h2 class="font-rpg text-2xl font-bold text-amber-300">${escapeHtml(u.name)}</h2>
-            <p class="text-sm text-slate-300 mt-0.5">${escapeHtml(u.rpgClass)}</p>
-            <span class="mt-2 text-xs px-3 py-1 rounded-full ${
+            <div class="mt-1.5 flex items-center gap-2 flex-wrap justify-center">
+              ${renderTitleBadgeHTML(u, "text-xs px-3 py-1")}
+              <button id="go-edit-title-btn" class="text-[11px] text-slate-400 hover:text-amber-300 underline">
+                Trocar título
+              </button>
+            </div>
+
+            <span class="mt-3 text-xs px-3 py-1 rounded-full ${
               u.role === "admin" ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-sky-500/20 text-sky-300 border border-sky-500/40"
             }">
               Perfil: ${u.role === "admin" ? "Administrador" : "Usuário"}
@@ -651,18 +998,19 @@ const firebaseConfig = {
                 <div class="font-rpg text-2xl font-bold text-amber-400 mt-1">#${monthlyRank}</div>
               </div>
               <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-800">
-                <div class="text-xs text-slate-400">Pontuação Total</div>
-                <div class="font-rpg text-2xl font-bold text-emerald-400 mt-1">${stats.totalPoints}</div>
+                <div class="text-xs text-slate-400">Títulos</div>
+                <div class="font-rpg text-2xl font-bold text-purple-300 mt-1">${ctx.unlockedTitlesCount}/${TITLES_CATALOG.length}</div>
               </div>
             </div>
           </div>
 
-          <!-- Barras de Nível RPG & Estatísticas -->
           <div class="lg:col-span-2 space-y-6">
             <div class="rpg-card rounded-2xl p-6 space-y-6">
-              <h3 class="font-rpg text-lg text-amber-300 border-b border-slate-800 pb-2">Progressão de Níveis</h3>
+              <div class="flex flex-wrap justify-between items-center border-b border-slate-800 pb-2 gap-2">
+                <h3 class="font-rpg text-lg text-amber-300">Progressão de Níveis</h3>
+                <span class="text-xs text-slate-400">Tarefas: <strong class="text-white">${stats.taskPoints} XP</strong> • Conquistas: <strong class="text-amber-300">+${stats.achievementPoints} XP</strong></span>
+              </div>
 
-              <!-- Nível Total (Infinito) -->
               <div>
                 <div class="flex flex-wrap justify-between items-end mb-2 gap-2">
                   <div>
@@ -676,10 +1024,9 @@ const firebaseConfig = {
                 <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
                   <div class="xp-bar-fill h-full rounded-full" style="width: ${totalLvl.progressPercent}%"></div>
                 </div>
-                <div class="text-xs text-slate-400 mt-1 text-right">${totalLvl.progressPercent}% do próximo nível</div>
+                <div class="text-xs text-slate-400 mt-1 text-right">${totalLvl.progressPercent}% • Total acumulado: <strong class="text-amber-300">${stats.totalPoints} XP</strong></div>
               </div>
 
-              <!-- Nível Mensal (Até Nível 10) -->
               <div>
                 <div class="flex flex-wrap justify-between items-end mb-2 gap-2">
                   <div>
@@ -698,15 +1045,12 @@ const firebaseConfig = {
                 <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
                   <div class="xp-bar-monthly h-full rounded-full" style="width: ${monthlyLvl.progressPercent}%"></div>
                 </div>
-                <div class="text-xs text-slate-400 mt-1 text-right">
-                  XP acumulado neste mês: <strong class="text-teal-300">${stats.monthlyPoints} XP</strong>
-                </div>
+                <div class="text-xs text-slate-400 mt-1 text-right">XP acumulado neste mês: <strong class="text-teal-300">${stats.monthlyPoints} XP</strong></div>
               </div>
             </div>
 
-            <!-- Estatísticas Pessoais -->
             <div class="rpg-card rounded-2xl p-6">
-              <h3 class="font-rpg text-lg text-amber-300 border-b border-slate-800 pb-2 mb-4">Estatísticas Pessoais de Missões</h3>
+              <h3 class="font-rpg text-lg text-amber-300 border-b border-slate-800 pb-2 mb-4">Estatísticas Pessoais</h3>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
                   <div class="text-xs text-slate-400">Hoje</div>
@@ -733,16 +1077,16 @@ const firebaseConfig = {
           </div>
         </div>
       `;
+
+      document.getElementById("edit-avatar-btn").addEventListener("click", openAvatarModal);
+      document.getElementById("go-edit-title-btn").addEventListener("click", () => switchTab("achievements"));
     }
 
     // =========================================================================
-    // ABA 2: TAREFAS DIÁRIAS
+    // ABA 2: TAREFAS DIÁRIAS (ADMIN PODE DESMARCAR)
     // =========================================================================
     function formatSchedule(task) {
-      if (task.scheduleType === "fixo") {
-        return `⏰ Fixo: ${task.scheduleValue || "--:--"}`;
-      }
-      return `🌤️ Turno: ${task.scheduleValue || "-"}`;
+      return task.scheduleType === "fixo" ? `⏰ Fixo: ${task.scheduleValue || "--:--"}` : `🌤️ Turno: ${task.scheduleValue || "-"}`;
     }
 
     function formatDays(daysArr) {
@@ -761,55 +1105,45 @@ const firebaseConfig = {
       const today = new Date();
       const todayKey = getLocalDateKey(today);
       const todayDow = today.getDay();
+      const isAdmin = state.currentUser.role === "admin";
 
       if (state.tasks.length === 0) {
-        container.innerHTML = `
-          <div class="rpg-card rounded-2xl p-8 text-center text-slate-400">
-            <div class="text-4xl mb-2">📜</div>
-            <p>Nenhuma tarefa cadastrada no quadro da guilda ainda.</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="rpg-card rounded-2xl p-8 text-center text-slate-400"><div class="text-4xl mb-2">📜</div><p>Nenhuma tarefa cadastrada ainda.</p></div>`;
         return;
       }
 
       const cardsHtml = state.tasks.map(task => {
-        const todayCompletion = state.completions.find(
-          c => c.taskId === task.id && c.dateKey === todayKey
-        );
+        const todayCompletion = state.completions.find(c => c.taskId === task.id && c.dateKey === todayKey);
         const isDone = Boolean(todayCompletion);
         const isScheduledToday = Array.isArray(task.daysOfWeek) && task.daysOfWeek.includes(todayDow);
         const isAssignedToMe = Array.isArray(task.assignedTo) &&
           task.assignedTo.some(em => em.toLowerCase() === state.currentUser.email.toLowerCase());
+
+        const disableCheckbox = isDone && !isAdmin;
 
         return `
           <div class="rpg-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
             isDone ? "border-emerald-500/40 bg-emerald-950/15" : isAssignedToMe ? "rpg-gold-border" : ""
           }">
             <div class="flex items-start gap-3.5">
-              <label class="mt-1 cursor-pointer flex items-center">
+              <label class="mt-1 flex items-center ${disableCheckbox ? "cursor-not-allowed opacity-75" : "cursor-pointer"}">
                 <input
                   type="checkbox"
-                  class="task-complete-checkbox w-5 h-5 accent-amber-500 rounded cursor-pointer"
+                  class="task-complete-checkbox w-5 h-5 accent-amber-500 rounded ${disableCheckbox ? "cursor-not-allowed" : "cursor-pointer"}"
                   data-task-id="${escapeHtml(task.id)}"
-                  ${isDone ? "checked disabled" : ""}
+                  ${isDone ? "checked" : ""}
+                  ${disableCheckbox ? "disabled" : ""}
                 />
               </label>
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="font-semibold text-base ${isDone ? "line-through text-slate-400" : "text-white"}">
-                    ${escapeHtml(task.name)}
-                  </h3>
-                  <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                    +${Number(task.points) || 0} XP
-                  </span>
+                  <h3 class="font-semibold text-base ${isDone ? "line-through text-slate-400" : "text-white"}">${escapeHtml(task.name)}</h3>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">+${Number(task.points) || 0} XP</span>
                   ${isScheduledToday
                     ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Hoje</span>`
                     : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Outro dia</span>`
                   }
-                  ${isAssignedToMe
-                    ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Sua Missão</span>`
-                    : ""
-                  }
+                  ${isAssignedToMe ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Sua Missão</span>` : ""}
                 </div>
 
                 <div class="text-xs text-slate-300 mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
@@ -821,6 +1155,7 @@ const firebaseConfig = {
                 ${isDone ? `
                   <div class="text-xs text-emerald-300 mt-2 bg-emerald-950/40 inline-block px-2.5 py-1 rounded-lg border border-emerald-500/30">
                     ✅ Concluída hoje por <strong>${escapeHtml(todayCompletion.completedByName)}</strong> em ${formatDateTimeBR(todayCompletion.completedAt)}
+                    ${isAdmin ? `<span class="text-amber-300 ml-1">(Admin: desmarque a caixa para retirar)</span>` : ""}
                   </div>
                 ` : ""}
               </div>
@@ -830,21 +1165,33 @@ const firebaseConfig = {
       }).join("");
 
       container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div>
-            <h2 class="font-rpg text-xl text-amber-300">Mural de Missões Diárias</h2>
-            <p class="text-xs text-slate-400">Exibindo todas as tarefas cadastradas. Marque o checkbox ao concluir para ganhar XP.</p>
-          </div>
+        <div class="mb-2">
+          <h2 class="font-rpg text-xl text-amber-300">Mural de Missões Diárias</h2>
+          <p class="text-xs text-slate-400">Exibindo todas as tarefas cadastradas. ${isAdmin ? "Como Admin, você pode desmarcar tarefas já concluídas." : "Marque o checkbox ao concluir para ganhar XP."}</p>
         </div>
         <div class="space-y-3">${cardsHtml}</div>
       `;
 
       container.querySelectorAll(".task-complete-checkbox").forEach(cb => {
         cb.addEventListener("change", async (e) => {
-          if (!e.target.checked) return;
           const taskId = e.target.dataset.taskId;
-          e.target.disabled = true;
-          await completeTaskToday(taskId);
+          const todayCompletion = state.completions.find(c => c.taskId === taskId && c.dateKey === todayKey);
+
+          if (e.target.checked) {
+            e.target.disabled = true;
+            await completeTaskToday(taskId);
+          } else {
+            // Desmarcar (somente Admin)
+            if (!isAdmin || !todayCompletion) {
+              e.target.checked = true;
+              return;
+            }
+            if (!confirm(`Retirar a conclusão de "${todayCompletion.taskName}" feita por ${todayCompletion.completedByName}? Os +${todayCompletion.points} XP serão estornados.`)) {
+              e.target.checked = true;
+              return;
+            }
+            await removeCompletionRecord(todayCompletion);
+          }
         });
       });
     }
@@ -855,10 +1202,7 @@ const firebaseConfig = {
 
       const now = new Date();
       const todayKey = getLocalDateKey(now);
-
-      // Evita duplicação caso já tenha sido concluída hoje
-      const alreadyDone = state.completions.some(c => c.taskId === taskId && c.dateKey === todayKey);
-      if (alreadyDone) {
+      if (state.completions.some(c => c.taskId === taskId && c.dateKey === todayKey)) {
         showToast("Esta tarefa já foi concluída hoje!", true);
         renderTasksTab();
         return;
@@ -868,9 +1212,7 @@ const firebaseConfig = {
       const u = state.currentUser;
 
       try {
-        const batch = writeBatch(db);
-        const completionRef = doc(collection(db, "completions"));
-        batch.set(completionRef, {
+        await addDoc(collection(db, "completions"), {
           taskId: task.id,
           taskName: task.name,
           assignedTo: task.assignedTo || [],
@@ -886,21 +1228,34 @@ const firebaseConfig = {
           completedAt: now.toISOString(),
           createdAt: serverTimestamp()
         });
-
-        const profileRef = doc(db, "profiles", u.email.toLowerCase());
-        batch.set(profileRef, {
-          name: u.name,
-          email: u.email.toLowerCase(),
-          totalPoints: increment(pts),
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-
-        await batch.commit();
-        showToast(`Missão "${task.name}" concluída! +${pts} XP para ${u.name}!`);
+        showToast(`Missão "${task.name}" concluída! +${pts} XP!`);
       } catch (err) {
         console.error(err);
         showToast("Erro ao salvar conclusão no Firebase.", true);
         renderTasksTab();
+      }
+    }
+
+    async function removeCompletionRecord(completion) {
+      if (state.currentUser?.role !== "admin") return;
+      try {
+        await deleteDoc(doc(db, "completions", completion.id));
+        // Atualiza pontuação total do usuário afetado
+        const affectedEmail = (completion.completedByEmail || "").toLowerCase();
+        const remainingCompletions = state.completions.filter(c => c.id !== completion.id && (c.completedByEmail || "").toLowerCase() === affectedEmail);
+        const newTaskPoints = remainingCompletions.reduce((sum, c) => sum + (Number(c.points) || 0), 0);
+        const prof = state.profiles[affectedEmail] || {};
+        const achPoints = Object.values(prof.claimedAchievements || {}).reduce((sum, a) => sum + (Number(a.points) || 0), 0);
+
+        await setDoc(doc(db, "profiles", affectedEmail), {
+          totalPoints: newTaskPoints + achPoints,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        showToast(`Conclusão de "${completion.taskName}" retirada.`);
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao retirar conclusão.", true);
       }
     }
 
@@ -909,6 +1264,7 @@ const firebaseConfig = {
     // =========================================================================
     function renderCompletedTab() {
       const container = document.getElementById("tab-completed");
+      const isAdmin = state.currentUser.role === "admin";
       const { period, profile, dayDate } = state.completedFilters;
 
       const refDate = parseDateFromKey(dayDate || getLocalDateKey(new Date()));
@@ -918,9 +1274,11 @@ const firebaseConfig = {
       const weekStart = getStartOfWeek(refDate);
       const weekEnd = getEndOfWeek(refDate);
 
-      // Filtragem das Concluídas
+      // Admin vê todas as concluídas de todos os usuários (com filtro); usuário comum vê as próprias
+      const effectiveProfileFilter = isAdmin ? profile : state.currentUser.email;
+
       const filteredCompletions = state.completions.filter(c => {
-        if (profile !== "all" && (c.completedByEmail || "").toLowerCase() !== profile.toLowerCase()) {
+        if (effectiveProfileFilter !== "all" && (c.completedByEmail || "").toLowerCase() !== effectiveProfileFilter.toLowerCase()) {
           return false;
         }
         const cDate = new Date(c.completedAt);
@@ -931,25 +1289,21 @@ const firebaseConfig = {
         return true;
       });
 
-      // Tarefas Pendentes (sempre atreladas ao usuário logado)
+      // Pendentes (atreladas ao usuário logado)
       const myEmail = state.currentUser.email.toLowerCase();
-      const myTasks = state.tasks.filter(t =>
-        Array.isArray(t.assignedTo) && t.assignedTo.some(em => em.toLowerCase() === myEmail)
-      );
+      const myTasks = state.tasks.filter(t => Array.isArray(t.assignedTo) && t.assignedTo.some(em => em.toLowerCase() === myEmail));
 
       const pendingItems = [];
       if (period === "day") {
         const dow = refDate.getDay();
         myTasks.forEach(t => {
           if (Array.isArray(t.daysOfWeek) && t.daysOfWeek.includes(dow)) {
-            const done = state.completions.some(c => c.taskId === t.id && c.dateKey === refDayKey);
-            if (!done) {
+            if (!state.completions.some(c => c.taskId === t.id && c.dateKey === refDayKey)) {
               pendingItems.push({ task: t, pendingInfo: `Pendente em ${formatDateBR(refDayKey)} (${DAYS_LABELS[dow]})` });
             }
           }
         });
       } else if (period === "week") {
-        // Verifica cada dia da semana selecionada até hoje (ou toda a semana)
         myTasks.forEach(t => {
           const pendingDays = [];
           for (let offset = 0; offset < 7; offset++) {
@@ -957,8 +1311,9 @@ const firebaseConfig = {
             d.setDate(weekStart.getDate() + offset);
             const dKey = getLocalDateKey(d);
             if (Array.isArray(t.daysOfWeek) && t.daysOfWeek.includes(d.getDay())) {
-              const done = state.completions.some(c => c.taskId === t.id && c.dateKey === dKey);
-              if (!done) pendingDays.push(`${DAYS_LABELS[d.getDay()]} (${formatDateBR(dKey)})`);
+              if (!state.completions.some(c => c.taskId === t.id && c.dateKey === dKey)) {
+                pendingDays.push(`${DAYS_LABELS[d.getDay()]} (${formatDateBR(dKey)})`);
+              }
             }
           }
           if (pendingDays.length > 0) {
@@ -966,12 +1321,8 @@ const firebaseConfig = {
           }
         });
       } else {
-        // Mês ou Ano: verifica tarefas do usuário que não foram concluídas no dia de referência ou no período
         myTasks.forEach(t => {
-          const doneInPeriod = state.completions.some(c => {
-            if (c.taskId !== t.id) return false;
-            return period === "month" ? c.monthKey === refMonthKey : c.yearKey === refYearKey;
-          });
+          const doneInPeriod = state.completions.some(c => c.taskId === t.id && (period === "month" ? c.monthKey === refMonthKey : c.yearKey === refYearKey));
           const doneToday = state.completions.some(c => c.taskId === t.id && c.dateKey === getLocalDateKey(new Date()));
           if (!doneInPeriod || !doneToday) {
             pendingItems.push({
@@ -984,9 +1335,15 @@ const firebaseConfig = {
         });
       }
 
-      const profileOptions = USERS_CONFIG.map(u => `
-        <option value="${escapeHtml(u.email)}" ${profile === u.email ? "selected" : ""}>${escapeHtml(u.name)}</option>
-      `).join("");
+      const profileFilterHtml = isAdmin ? `
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Perfil (Visão Admin)</label>
+          <select id="filter-profile" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+            <option value="all" ${profile === "all" ? "selected" : ""}>Todos os usuários</option>
+            ${USERS_CONFIG.map(u => `<option value="${escapeHtml(u.email)}" ${profile === u.email ? "selected" : ""}>${escapeHtml(u.name)}</option>`).join("")}
+          </select>
+        </div>
+      ` : "";
 
       const completedCards = filteredCompletions.length === 0
         ? `<div class="rpg-card rounded-xl p-5 text-sm text-slate-400 text-center">Nenhuma tarefa concluída para os filtros selecionados.</div>`
@@ -994,9 +1351,14 @@ const firebaseConfig = {
           <div class="rpg-card rounded-xl p-4 border-emerald-500/35">
             <div class="flex flex-wrap justify-between items-start gap-2">
               <h4 class="font-semibold text-white text-base">✅ ${escapeHtml(c.taskName)}</h4>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                +${Number(c.points) || 0} XP
-              </span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">+${Number(c.points) || 0} XP</span>
+                ${isAdmin ? `
+                  <button data-remove-comp="${escapeHtml(c.id)}" class="remove-comp-btn text-xs px-2.5 py-0.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-500/40">
+                    ↩️ Retirar Conclusão
+                  </button>
+                ` : ""}
+              </div>
             </div>
             <div class="text-xs text-slate-300 mt-2 space-y-1">
               <div>👤 <strong>Concluído por:</strong> ${escapeHtml(c.completedByName)} (${escapeHtml(c.completedByEmail)})</div>
@@ -1013,9 +1375,7 @@ const firebaseConfig = {
           <div class="rpg-card rounded-xl p-4 border-amber-500/40">
             <div class="flex flex-wrap justify-between items-start gap-2">
               <h4 class="font-semibold text-white text-base">⏳ ${escapeHtml(task.name)}</h4>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                +${Number(task.points) || 0} XP
-              </span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">+${Number(task.points) || 0} XP</span>
             </div>
             <div class="text-xs text-slate-300 mt-2 space-y-1">
               <div class="text-amber-300">📌 <strong>Pendência:</strong> ${escapeHtml(pendingInfo)}</div>
@@ -1026,7 +1386,6 @@ const firebaseConfig = {
         `).join("");
 
       container.innerHTML = `
-        <!-- Filtros -->
         <div class="rpg-card rounded-2xl p-4 flex flex-wrap items-end gap-4">
           <div>
             <label class="block text-xs text-slate-400 mb-1">Período</label>
@@ -1041,22 +1400,16 @@ const firebaseConfig = {
             <label class="block text-xs text-slate-400 mb-1">Data de referência</label>
             <input id="filter-date" type="date" value="${escapeHtml(dayDate)}" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
           </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Perfil (para concluídas)</label>
-            <select id="filter-profile" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-              <option value="all" ${profile === "all" ? "selected" : ""}>Todos os perfis</option>
-              ${profileOptions}
-            </select>
-          </div>
+          ${profileFilterHtml}
         </div>
 
-        <!-- Lista de Concluídas -->
         <div class="space-y-3">
-          <h3 class="font-rpg text-lg text-emerald-300">Tarefas Concluídas (${filteredCompletions.length})</h3>
+          <h3 class="font-rpg text-lg text-emerald-300">
+            ${isAdmin ? "Tarefas Concluídas (Todos os Usuários)" : "Suas Tarefas Concluídas"} (${filteredCompletions.length})
+          </h3>
           <div class="space-y-3">${completedCards}</div>
         </div>
 
-        <!-- Lista de Pendentes -->
         <div class="space-y-3 pt-2">
           <h3 class="font-rpg text-lg text-amber-300">Suas Tarefas Pendentes — ${escapeHtml(state.currentUser.name)} (${pendingItems.length})</h3>
           <div class="space-y-3">${pendingCards}</div>
@@ -1073,14 +1426,166 @@ const firebaseConfig = {
           renderCompletedTab();
         }
       });
-      document.getElementById("filter-profile").addEventListener("change", (e) => {
-        state.completedFilters.profile = e.target.value;
-        renderCompletedTab();
+      const fp = document.getElementById("filter-profile");
+      if (fp) {
+        fp.addEventListener("change", (e) => {
+          state.completedFilters.profile = e.target.value;
+          renderCompletedTab();
+        });
+      }
+      container.querySelectorAll(".remove-comp-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const comp = state.completions.find(c => c.id === btn.dataset.removeComp);
+          if (!comp) return;
+          if (!confirm(`Retirar a conclusão de "${comp.taskName}" (${comp.completedByName})?`)) return;
+          await removeCompletionRecord(comp);
+        });
       });
     }
 
     // =========================================================================
-    // ABA 4: ESTATÍSTICAS E RANKING
+    // ABA 4: CONQUISTAS E TÍTULOS
+    // =========================================================================
+    function renderAchievementsTab() {
+      const container = document.getElementById("tab-achievements");
+      const u = state.currentUser;
+      const email = u.email.toLowerCase();
+      const prof = state.profiles[email] || {};
+      const selectedId = prof.selectedTitleId || "iniciante";
+      const claimed = prof.claimedAchievements || {};
+      const ctx = evaluateProgressContext(u.email);
+
+      const categories = ["Inicial", "Nível Total", "Nível Mensal"];
+
+      const titlesHtml = categories.map(cat => {
+        const items = TITLES_CATALOG.filter(t => t.category === cat);
+        return `
+          <div class="space-y-2.5">
+            <h4 class="text-xs uppercase tracking-wider text-amber-300/80 font-bold">${cat}</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${items.map(t => {
+                const unlocked = ctx.unlockedTitlesSet.has(t.id);
+                const equipped = selectedId === t.id;
+                const rarity = RARITY_META[t.rarity];
+                const titleText = getTitleText(t, u.gender);
+                const isGrad = t.rarity === "dourado" || t.rarity === "vermelho-prateado";
+
+                return `
+                  <button
+                    type="button"
+                    data-title-id="${escapeHtml(t.id)}"
+                    ${unlocked ? "" : "disabled"}
+                    class="title-select-btn text-left rounded-xl p-3.5 border transition flex flex-col justify-between gap-2 ${
+                      unlocked
+                        ? `${rarity.badgeClass} hover:scale-[1.01] cursor-pointer ${equipped ? "ring-2 ring-amber-400" : ""}`
+                        : "bg-slate-900/40 border-slate-800 opacity-50 cursor-not-allowed"
+                    }"
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-rpg text-base font-bold ${unlocked && isGrad ? rarity.textClass : ""}">
+                        ${unlocked ? "🔓" : "🔒"} ${escapeHtml(titleText)}
+                      </span>
+                      <span class="text-[10px] uppercase px-2 py-0.5 rounded-full border ${rarity.badgeClass}">
+                        ${rarity.label}
+                      </span>
+                    </div>
+                    <div class="text-xs text-slate-300/90">${escapeHtml(t.desc)}</div>
+                    <div class="text-[11px] font-semibold ${equipped ? "text-amber-300" : unlocked ? "text-emerald-300" : "text-slate-500"}">
+                      ${equipped ? "★ Equipado no perfil" : unlocked ? "Clique para equipar" : "Bloqueado"}
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const achievementsHtml = ACHIEVEMENTS_CATALOG.map(ach => {
+        const isClaimed = Boolean(claimed[ach.id]);
+        const [curr, target] = ach.progress(ctx);
+        const pct = Math.min(100, Math.round((curr / target) * 100));
+
+        return `
+          <div class="rpg-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+            isClaimed ? "border-amber-400/60 bg-amber-950/15" : "border-slate-800"
+          }">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 ${
+                isClaimed ? "bg-amber-500/20 border border-amber-400/50" : "bg-slate-900 border border-slate-800 grayscale opacity-60"
+              }">
+                ${ach.badge}
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-semibold text-white">${escapeHtml(ach.name)}</h4>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">+${ach.points} XP</span>
+                  ${isClaimed ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Desbloqueada</span>` : ""}
+                </div>
+                <p class="text-xs text-slate-300 mt-0.5">${escapeHtml(ach.desc)}</p>
+              </div>
+            </div>
+
+            <div class="sm:w-44 shrink-0">
+              <div class="flex justify-between text-xs text-slate-400 mb-1">
+                <span>Progresso</span>
+                <span class="${isClaimed ? "text-emerald-300 font-semibold" : ""}">${curr} / ${target}</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                <div class="h-full ${isClaimed ? "bg-emerald-400" : "bg-amber-500"}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <!-- Título Atual -->
+        <div class="rpg-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-rpg text-xl text-amber-300">Títulos de Nobreza (${ctx.unlockedTitlesCount} / ${TITLES_CATALOG.length})</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Clique em qualquer título desbloqueado para exibi-lo abaixo do seu nome para toda a guilda.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">Título atual:</span>
+            ${renderTitleBadgeHTML(u, "text-xs px-3 py-1")}
+          </div>
+        </div>
+
+        <!-- Lista de Títulos -->
+        <div class="rpg-card rounded-2xl p-5 space-y-6">${titlesHtml}</div>
+
+        <!-- Conquistas Extras -->
+        <div class="space-y-3">
+          <div>
+            <h3 class="font-rpg text-xl text-amber-300">Conquistas Extras</h3>
+            <p class="text-xs text-slate-400">Concedem badges e pontos extras permanentes de nível (desbloqueadas apenas 1x cada).</p>
+          </div>
+          <div class="space-y-3">${achievementsHtml}</div>
+        </div>
+      `;
+
+      container.querySelectorAll(".title-select-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const titleId = btn.dataset.titleId;
+          if (!ctx.unlockedTitlesSet.has(titleId)) return;
+          try {
+            await setDoc(doc(db, "profiles", email), {
+              selectedTitleId: titleId,
+              updatedAt: serverTimestamp()
+            }, { merge: true });
+            const tObj = TITLES_CATALOG.find(t => t.id === titleId);
+            showToast(`Título "${getTitleText(tObj, u.gender)}" equipado!`);
+          } catch (err) {
+            console.error(err);
+            showToast("Erro ao equipar título.", true);
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // ABA 5: ESTATÍSTICAS E RANKING (EXIBE FOTO + TÍTULO COLORIDO DE TODOS)
     // =========================================================================
     function renderStatsTab() {
       const container = document.getElementById("tab-stats");
@@ -1092,14 +1597,19 @@ const firebaseConfig = {
       const globalMonthly = state.completions.filter(c => c.monthKey === monthKey).length;
       const globalTotal = state.completions.length;
 
-      const userRows = USERS_CONFIG.map(u => {
-        const s = getUserStats(u.email);
-        return { user: u, ...s };
-      });
+      const userRows = USERS_CONFIG.map(u => ({ user: u, ...getUserStats(u.email) }));
 
       const tableRowsHtml = userRows.map(r => `
         <tr class="border-t border-slate-800 hover:bg-slate-900/50">
-          <td class="py-3 px-3 font-medium text-white whitespace-nowrap">${r.user.avatar} ${escapeHtml(r.user.name)}</td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-2.5">
+              ${renderAvatarHTML(r.user, "w-9 h-9 text-lg")}
+              <div>
+                <div class="font-semibold text-white whitespace-nowrap">${escapeHtml(r.user.name)}</div>
+                <div class="mt-0.5">${renderTitleBadgeHTML(r.user, "text-[10px] px-2 py-0.5")}</div>
+              </div>
+            </div>
+          </td>
           <td class="py-3 px-3 text-center text-slate-200">${r.dailyCount}</td>
           <td class="py-3 px-3 text-center text-amber-300 font-semibold">${r.dailyPoints}</td>
           <td class="py-3 px-3 text-center text-slate-200">${r.weeklyCount}</td>
@@ -1111,7 +1621,6 @@ const firebaseConfig = {
         </tr>
       `).join("");
 
-      // Ranking
       const rp = state.rankingPeriod;
       const ranked = [...userRows].sort((a, b) => {
         if (rp === "daily") return b.dailyPoints - a.dailyPoints;
@@ -1127,21 +1636,24 @@ const firebaseConfig = {
         const lvl = calculateLevelData(r.totalPoints).level;
 
         return `
-          <div class="flex items-center justify-between bg-slate-900/70 border border-slate-800 rounded-xl px-4 py-3">
+          <div class="flex items-center justify-between bg-slate-900/70 border border-slate-800 rounded-xl px-4 py-3 gap-3">
             <div class="flex items-center gap-3">
-              <span class="text-2xl w-8 text-center">${medals[idx] || `#${idx + 1}`}</span>
+              <span class="text-2xl w-8 text-center shrink-0">${medals[idx] || `#${idx + 1}`}</span>
+              ${renderAvatarHTML(r.user, "w-11 h-11 text-xl")}
               <div>
-                <div class="font-semibold text-white">${r.user.avatar} ${escapeHtml(r.user.name)}</div>
-                <div class="text-xs text-slate-400">Nível Total ${lvl} • ${cnt} tarefas no período</div>
+                <div class="font-semibold text-white">${escapeHtml(r.user.name)}</div>
+                <div class="flex items-center gap-2 flex-wrap mt-0.5">
+                  ${renderTitleBadgeHTML(r.user, "text-[10px] px-2 py-0.5")}
+                  <span class="text-xs text-slate-400">Nível Total ${lvl} • ${cnt} tarefas</span>
+                </div>
               </div>
             </div>
-            <div class="font-rpg text-xl font-bold text-amber-400">${pts} XP</div>
+            <div class="font-rpg text-xl font-bold text-amber-400 shrink-0">${pts} XP</div>
           </div>
         `;
       }).join("");
 
       container.innerHTML = `
-        <!-- Resumo Geral -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="rpg-card rounded-2xl p-5 text-center">
             <div class="text-xs uppercase tracking-wider text-slate-400">Concluídas Hoje</div>
@@ -1157,7 +1669,6 @@ const firebaseConfig = {
           </div>
         </div>
 
-        <!-- Tabela por Perfil -->
         <div class="rpg-card rounded-2xl p-5 overflow-x-auto">
           <h3 class="font-rpg text-lg text-amber-300 mb-4">Desempenho por Perfil</h3>
           <table class="w-full text-sm">
@@ -1184,7 +1695,6 @@ const firebaseConfig = {
           </table>
         </div>
 
-        <!-- Ranking -->
         <div class="rpg-card rounded-2xl p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h3 class="font-rpg text-lg text-amber-300">🏆 Ranking da Guilda</h3>
@@ -1219,14 +1729,12 @@ const firebaseConfig = {
     }
 
     // =========================================================================
-    // ABA 5: CADASTRO DE TAREFAS (SOMENTE ADMIN)
+    // ABA 6: CADASTRO DE TAREFAS (SOMENTE ADMIN)
     // =========================================================================
     function renderAdminTab() {
       if (state.currentUser?.role !== "admin") return;
       const container = document.getElementById("tab-admin");
-      const editingTask = state.editingTaskId
-        ? state.tasks.find(t => t.id === state.editingTaskId)
-        : null;
+      const editingTask = state.editingTaskId ? state.tasks.find(t => t.id === state.editingTaskId) : null;
 
       const selectedAssignees = editingTask ? (editingTask.assignedTo || []) : [];
       const selectedDays = editingTask ? (editingTask.daysOfWeek || []) : [];
@@ -1249,42 +1757,24 @@ const firebaseConfig = {
               </div>
             </div>
             <div class="flex gap-2 shrink-0">
-              <button data-edit-id="${escapeHtml(t.id)}" class="edit-task-btn px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold hover:bg-sky-500/30">
-                Editar
-              </button>
-              <button data-delete-id="${escapeHtml(t.id)}" class="delete-task-btn px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 border border-red-500/30 text-xs font-semibold hover:bg-red-500/30">
-                Excluir
-              </button>
+              <button data-edit-id="${escapeHtml(t.id)}" class="edit-task-btn px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold hover:bg-sky-500/30">Editar</button>
+              <button data-delete-id="${escapeHtml(t.id)}" class="delete-task-btn px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 border border-red-500/30 text-xs font-semibold hover:bg-red-500/30">Excluir</button>
             </div>
           </div>
         `).join("");
 
       container.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          <!-- Formulário de Cadastro / Edição -->
           <div class="lg:col-span-2 rpg-card rounded-2xl p-5">
             <div class="flex items-center justify-between mb-4">
-              <h3 class="font-rpg text-lg text-amber-300">
-                ${editingTask ? "✏️ Editar Tarefa" : "➕ Cadastrar Nova Tarefa"}
-              </h3>
-              ${editingTask ? `
-                <button id="cancel-edit-btn" class="text-xs text-slate-400 hover:text-white underline">
-                  Cancelar edição
-                </button>
-              ` : ""}
+              <h3 class="font-rpg text-lg text-amber-300">${editingTask ? "✏️ Editar Tarefa" : "➕ Cadastrar Nova Tarefa"}</h3>
+              ${editingTask ? `<button id="cancel-edit-btn" class="text-xs text-slate-400 hover:text-white underline">Cancelar edição</button>` : ""}
             </div>
 
             <form id="admin-task-form" class="space-y-4">
               <div>
                 <label class="block text-xs text-slate-300 font-semibold mb-1">Nome da Tarefa</label>
-                <input
-                  id="task-name"
-                  type="text"
-                  required
-                  value="${escapeHtml(editingTask?.name || "")}"
-                  placeholder="Ex: Lavar a louça"
-                  class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white"
-                />
+                <input id="task-name" type="text" required value="${escapeHtml(editingTask?.name || "")}" placeholder="Ex: Lavar a louça" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
               </div>
 
               <div>
@@ -1292,13 +1782,7 @@ const firebaseConfig = {
                 <div class="space-y-1.5 bg-slate-900/70 p-3 rounded-lg border border-slate-800">
                   ${USERS_CONFIG.map(u => `
                     <label class="flex items-center gap-2 text-sm text-slate-200 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        name="task-assignee"
-                        value="${escapeHtml(u.email)}"
-                        class="accent-amber-500"
-                        ${selectedAssignees.includes(u.email) ? "checked" : ""}
-                      />
+                      <input type="checkbox" name="task-assignee" value="${escapeHtml(u.email)}" class="accent-amber-500" ${selectedAssignees.includes(u.email) ? "checked" : ""} />
                       <span>${u.avatar} ${escapeHtml(u.name)}</span>
                     </label>
                   `).join("")}
@@ -1308,20 +1792,12 @@ const firebaseConfig = {
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label class="text-xs text-slate-300 font-semibold">Dias da Semana</label>
-                  <button type="button" id="select-all-days-btn" class="text-xs text-amber-400 hover:underline">
-                    Marcar todos
-                  </button>
+                  <button type="button" id="select-all-days-btn" class="text-xs text-amber-400 hover:underline">Marcar todos</button>
                 </div>
                 <div class="grid grid-cols-4 gap-1.5">
                   ${DAYS_LABELS.map((lbl, idx) => `
                     <label class="flex items-center gap-1.5 bg-slate-900/70 border border-slate-800 rounded-lg px-2 py-1.5 text-xs cursor-pointer">
-                      <input
-                        type="checkbox"
-                        name="task-day"
-                        value="${idx}"
-                        class="accent-amber-500"
-                        ${selectedDays.includes(idx) ? "checked" : ""}
-                      />
+                      <input type="checkbox" name="task-day" value="${idx}" class="accent-amber-500" ${selectedDays.includes(idx) ? "checked" : ""} />
                       <span>${lbl}</span>
                     </label>
                   `).join("")}
@@ -1332,68 +1808,43 @@ const firebaseConfig = {
                 <label class="block text-xs text-slate-300 font-semibold mb-1.5">Horário</label>
                 <div class="flex gap-4 mb-2">
                   <label class="flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="schedule-type" value="fixo" class="accent-amber-500" ${schedType === "fixo" ? "checked" : ""} />
-                    Fixo
+                    <input type="radio" name="schedule-type" value="fixo" class="accent-amber-500" ${schedType === "fixo" ? "checked" : ""} /> Fixo
                   </label>
                   <label class="flex items-center gap-1.5 text-sm cursor-pointer">
-                    <input type="radio" name="schedule-type" value="turno" class="accent-amber-500" ${schedType === "turno" ? "checked" : ""} />
-                    Turno
+                    <input type="radio" name="schedule-type" value="turno" class="accent-amber-500" ${schedType === "turno" ? "checked" : ""} /> Turno
                   </label>
                 </div>
-
                 <div id="schedule-fixo-box" class="${schedType === "fixo" ? "" : "hidden"}">
-                  <input
-                    id="schedule-fixo-input"
-                    type="time"
-                    value="${schedType === "fixo" ? escapeHtml(schedVal) : "08:00"}"
-                    class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white"
-                  />
+                  <input id="schedule-fixo-input" type="time" value="${schedType === "fixo" ? escapeHtml(schedVal) : "08:00"}" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
                 </div>
-
                 <div id="schedule-turno-box" class="${schedType === "turno" ? "" : "hidden"}">
                   <select id="schedule-turno-input" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white">
-                    ${["Manhã", "Tarde", "Noite"].map(t => `
-                      <option value="${t}" ${schedType === "turno" && schedVal === t ? "selected" : ""}>${t}</option>
-                    `).join("")}
+                    ${["Manhã", "Tarde", "Noite"].map(t => `<option value="${t}" ${schedType === "turno" && schedVal === t ? "selected" : ""}>${t}</option>`).join("")}
                   </select>
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs text-slate-300 font-semibold mb-1">Pontuação (XP)</label>
-                <input
-                  id="task-points"
-                  type="number"
-                  min="1"
-                  required
-                  value="${Number(editingTask?.points || 20)}"
-                  class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white"
-                />
+                <input id="task-points" type="number" min="1" required value="${Number(editingTask?.points || 20)}" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
               </div>
 
-              <button
-                type="submit"
-                class="w-full rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold py-2.5 text-sm transition"
-              >
+              <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold py-2.5 text-sm transition">
                 ${editingTask ? "Salvar Alterações" : "Cadastrar Nova Tarefa"}
               </button>
             </form>
           </div>
 
-          <!-- Lista de Tarefas Cadastradas -->
           <div class="lg:col-span-3 rpg-card rounded-2xl p-5">
             <div class="flex items-center justify-between mb-4">
               <h3 class="font-rpg text-lg text-amber-300">Tarefas Cadastradas (${state.tasks.length})</h3>
-              <button id="new-task-reset-btn" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold hover:bg-amber-500/30">
-                + Cadastrar Novo
-              </button>
+              <button id="new-task-reset-btn" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold hover:bg-amber-500/30">+ Cadastrar Novo</button>
             </div>
             <div class="space-y-3">${tasksListHtml}</div>
           </div>
         </div>
       `;
 
-      // Alternar Fixo / Turno
       container.querySelectorAll('input[name="schedule-type"]').forEach(radio => {
         radio.addEventListener("change", (e) => {
           const isFixo = e.target.value === "fixo";
@@ -1402,7 +1853,6 @@ const firebaseConfig = {
         });
       });
 
-      // Marcar todos os dias
       document.getElementById("select-all-days-btn").addEventListener("click", () => {
         const boxes = container.querySelectorAll('input[name="task-day"]');
         const allChecked = [...boxes].every(b => b.checked);
@@ -1422,7 +1872,6 @@ const firebaseConfig = {
         });
       }
 
-      // Salvar / Editar
       document.getElementById("admin-task-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("task-name").value.trim();
@@ -1434,39 +1883,18 @@ const firebaseConfig = {
           : document.getElementById("schedule-turno-input").value;
         const points = Number(document.getElementById("task-points").value);
 
-        if (assignedTo.length === 0) {
-          showToast("Selecione pelo menos um usuário atribuído.", true);
-          return;
-        }
-        if (daysOfWeek.length === 0) {
-          showToast("Selecione pelo menos um dia da semana.", true);
-          return;
-        }
-        if (scheduleType === "fixo" && !scheduleValue) {
-          showToast("Informe o horário fixo.", true);
-          return;
-        }
+        if (assignedTo.length === 0) return showToast("Selecione pelo menos um usuário atribuído.", true);
+        if (daysOfWeek.length === 0) return showToast("Selecione pelo menos um dia da semana.", true);
+        if (scheduleType === "fixo" && !scheduleValue) return showToast("Informe o horário fixo.", true);
 
-        const payload = {
-          name,
-          assignedTo,
-          daysOfWeek,
-          scheduleType,
-          scheduleValue,
-          points,
-          updatedAt: serverTimestamp()
-        };
-
+        const payload = { name, assignedTo, daysOfWeek, scheduleType, scheduleValue, points, updatedAt: serverTimestamp() };
         try {
           if (state.editingTaskId) {
             await updateDoc(doc(db, "tasks", state.editingTaskId), payload);
             showToast("Tarefa atualizada com sucesso!");
             state.editingTaskId = null;
           } else {
-            await addDoc(collection(db, "tasks"), {
-              ...payload,
-              createdAt: serverTimestamp()
-            });
+            await addDoc(collection(db, "tasks"), { ...payload, createdAt: serverTimestamp() });
             showToast("Nova tarefa cadastrada!");
           }
           renderAdminTab();
@@ -1476,7 +1904,6 @@ const firebaseConfig = {
         }
       });
 
-      // Botões Editar
       container.querySelectorAll(".edit-task-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.editingTaskId = btn.dataset.editId;
@@ -1484,7 +1911,6 @@ const firebaseConfig = {
         });
       });
 
-      // Botões Excluir
       container.querySelectorAll(".delete-task-btn").forEach(btn => {
         btn.addEventListener("click", async () => {
           if (!confirm("Tem certeza que deseja excluir esta tarefa?")) return;
