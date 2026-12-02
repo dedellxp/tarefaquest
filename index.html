@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuestLar RPG — Tarefas Domésticas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1e1b2e 0%, #0f0d17 70%);
+      color: #f3efe6;
+      min-height: 100vh;
+    }
+    .font-rpg {
+      font-family: 'Cinzel', serif;
+    }
+    .rpg-card {
+      background: linear-gradient(145deg, rgba(35, 31, 53, 0.95), rgba(22, 19, 34, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+    .rpg-gold-border {
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+    .xp-bar-fill {
+      background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a);
+      transition: width 0.4s ease;
+    }
+    .xp-bar-monthly {
+      background: linear-gradient(90deg, #0f766e, #14b8a6, #99f6e4);
+      transition: width 0.4s ease;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Tela de Erro de Configuração Firebase -->
+  <div id="config-warning" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="rpg-card max-w-xl w-full rounded-2xl p-6 border-red-500/50">
+      <h1 class="font-rpg text-2xl text-amber-400 mb-3">⚠️ Configuração do Firebase Pendente</h1>
+      <p class="text-sm text-slate-300 leading-relaxed mb-4">
+        Este aplicativo funciona exclusivamente conectado ao projeto Firebase <strong>997092384207</strong>.
+        Para ativá-lo, abra o arquivo <code class="bg-black/40 px-1.5 py-0.5 rounded text-amber-300">index.html</code>
+        e preencha os campos do objeto <code class="bg-black/40 px-1.5 py-0.5 rounded text-amber-300">firebaseConfig</code>
+        com as credenciais do seu app Web no Console do Firebase.
+      </p>
+      <div class="bg-black/40 rounded-lg p-3 text-xs text-slate-300 font-mono">
+        Console Firebase → Projeto 997092384207 → Configurações do Projeto → Seus apps (Web)
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela de Login -->
+  <div id="login-screen" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="rpg-card w-full max-w-md rounded-2xl p-8">
+      <div class="text-center mb-6">
+        <div class="text-5xl mb-2">🏰</div>
+        <h1 class="font-rpg text-3xl font-bold text-amber-400 tracking-wide">QuestLar RPG</h1>
+        <p class="text-slate-400 text-sm mt-1">Guilda de Tarefas Domésticas</p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300/90 mb-1.5">
+            Nome do Aventureiro
+          </label>
+          <input
+            id="login-name"
+            type="text"
+            list="users-datalist"
+            placeholder="Ex: Admin ou teste 1"
+            required
+            class="w-full rounded-lg bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+          />
+          <datalist id="users-datalist"></datalist>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300/90 mb-1.5">
+            Senha
+          </label>
+          <input
+            id="login-password"
+            type="password"
+            placeholder="Digite sua senha do Firebase Auth"
+            required
+            class="w-full rounded-lg bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <div id="login-error" class="hidden rounded-lg bg-red-950/70 border border-red-500/50 px-3 py-2 text-xs text-red-200"></div>
+
+        <button
+          type="submit"
+          id="login-btn"
+          class="w-full rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold py-2.5 transition shadow-lg"
+        >
+          Entrar na Guilda
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-slate-800 text-xs text-slate-400 text-center">
+        Conectado ao Firebase Auth (Projeto 997092384207)
+      </div>
+    </div>
+  </div>
+
+  <!-- Aplicação Principal -->
+  <div id="app-screen" class="hidden min-h-screen flex flex-col">
+    <!-- Cabeçalho -->
+    <header class="border-b border-amber-500/20 bg-slate-950/80 backdrop-blur sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">⚔️</span>
+          <div>
+            <h1 class="font-rpg text-xl font-bold text-amber-400 leading-tight">QuestLar RPG</h1>
+            <p class="text-xs text-slate-400" id="header-date-label"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-sm font-semibold text-white flex items-center gap-1.5 justify-end">
+              <span id="header-user-avatar"></span>
+              <span id="header-user-name"></span>
+              <span id="header-user-role" class="text-[10px] px-2 py-0.5 rounded-full uppercase font-bold"></span>
+            </div>
+            <div class="text-xs text-amber-300" id="header-user-xp">0 XP total</div>
+          </div>
+          <button
+            id="logout-btn"
+            class="px-3 py-1.5 rounded-lg border border-slate-700 hover:border-red-400 text-xs text-slate-300 hover:text-red-300 transition"
+          >
+            Sair
+          </button>
+        </div>
+      </div>
+
+      <!-- Navegação de Abas -->
+      <nav class="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto pb-0">
+        <button data-tab="profile" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">🛡️ Perfil</button>
+        <button data-tab="tasks" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">📜 Tarefas</button>
+        <button data-tab="completed" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">✅ Concluídos</button>
+        <button data-tab="stats" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">📊 Estatísticas</button>
+        <button data-tab="admin" id="admin-tab-btn" class="hidden tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition whitespace-nowrap">⚙️ Cadastro</button>
+      </nav>
+    </header>
+
+    <!-- Conteúdo -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+      <!-- ABA 1: PERFIL RPG -->
+      <section id="tab-profile" class="tab-content space-y-6"></section>
+
+      <!-- ABA 2: TAREFAS DIÁRIAS -->
+      <section id="tab-tasks" class="tab-content hidden space-y-4"></section>
+
+      <!-- ABA 3: CONCLUÍDOS E PENDENTES -->
+      <section id="tab-completed" class="tab-content hidden space-y-6"></section>
+
+      <!-- ABA 4: ESTATÍSTICAS E RANKING -->
+      <section id="tab-stats" class="tab-content hidden space-y-6"></section>
+
+      <!-- ABA 5: CADASTRO (ADMIN) -->
+      <section id="tab-admin" class="tab-content hidden space-y-6"></section>
+    </main>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 rpg-card px-4 py-3 rounded-xl border-amber-400/60 text-sm text-amber-100 shadow-2xl"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      writeBatch,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONFIGURAÇÃO DO FIREBASE (PROJETO Nº 997092384207)
+    // Substitua os valores abaixo pelos dados do seu App Web no Console Firebase
+    // =========================================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyB4YjQdJVmMrmlrSZbCpi7rUtinrJM5qcU",
+  authDomain: "rpgtarefas.firebaseapp.com",
+  projectId: "rpgtarefas",
+  storageBucket: "rpgtarefas.firebasestorage.app",
+  messagingSenderId: "997092384207",
+  appId: "1:997092384207:web:ab06583d481e77ed5546ba",
+  measurementId: "G-SEB5B4PWJ6"
+};
+
+    // =========================================================================
+    // 2. CONFIGURAÇÃO DOS USUÁRIOS E PERFIS NO CÓDIGO
+    // Adicione futuros usuários aqui, vinculados aos emails do Firebase Auth
+    // =========================================================================
+    const USERS_CONFIG = [
+      {
+        name: "Admin",
+        email: "admin@hotmail.com",
+        role: "admin",
+        avatar: "🛡️",
+        rpgClass: "Mestre da Guilda"
+      },
+      {
+        name: "teste 1",
+        email: "teste1@hotmail.com",
+        role: "user",
+        avatar: "⚔️",
+        rpgClass: "Aventureiro"
+      }
+    ];
+
+    const DAYS_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+
+    // Verifica se o Firebase foi configurado
+    const isConfigured =
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.includes("COLE_SUA") &&
+      firebaseConfig.projectId &&
+      !firebaseConfig.projectId.includes("SEU_PROJECT");
+
+    if (!isConfigured) {
+      document.getElementById("config-warning").classList.remove("hidden");
+      throw new Error("Firebase não configurado.");
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Estado Global
+    const state = {
+      currentUser: null, // item de USERS_CONFIG + uid
+      activeTab: "profile",
+      tasks: [],
+      completions: [],
+      profiles: {}, // email -> { totalPoints, ... }
+      editingTaskId: null,
+      completedFilters: {
+        period: "day", // day | week | month | year
+        profile: "all", // all | email
+        dayDate: getLocalDateKey(new Date())
+      },
+      rankingPeriod: "monthly", // daily | weekly | monthly | total
+      unsubscribers: []
+    };
+
+    // =========================================================================
+    // UTILITÁRIOS DE DATA, SEGURANÇA E CÁLCULO DE RPG
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getLocalDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getLocalMonthKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      return `${y}-${m}`;
+    }
+
+    function getLocalYearKey(date = new Date()) {
+      return String(date.getFullYear());
+    }
+
+    function getStartOfWeek(date = new Date()) {
+      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      d.setDate(d.getDate() - d.getDay()); // Domingo
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function getEndOfWeek(date = new Date()) {
+      const start = getStartOfWeek(date);
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      end.setHours(23, 59, 59, 999);
+      return end;
+    }
+
+    function parseDateFromKey(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDateTimeBR(isoString) {
+      if (!isoString) return "-";
+      const d = new Date(isoString);
+      return d.toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function formatDateBR(dateKey) {
+      if (!dateKey) return "-";
+      const [y, m, d] = dateKey.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    // Fórmula de Nível RPG:
+    // Nível 1 -> precisa de 100 pontos
+    // Nível 2 -> precisa de 100 + 2 * 10 = 120 pontos
+    // Nível 3 -> precisa de 100 + 3 * 10 = 130 pontos
+    function xpRequiredForLevel(level) {
+      if (level <= 1) return 100;
+      return 100 + level * 10;
+    }
+
+    function calculateLevelData(totalXP, maxLevel = Infinity) {
+      let level = 1;
+      let remaining = Math.max(0, Number(totalXP) || 0);
+
+      while (level < maxLevel) {
+        const needed = xpRequiredForLevel(level);
+        if (remaining >= needed) {
+          remaining -= needed;
+          level++;
+        } else {
+          break;
+        }
+      }
+
+      const isMax = level >= maxLevel;
+      const neededForNext = isMax ? xpRequiredForLevel(maxLevel - 1) : xpRequiredForLevel(level);
+      const currentXP = isMax ? neededForNext : remaining;
+      const progressPercent = isMax ? 100 : Math.min(100, Math.round((currentXP / neededForNext) * 100));
+
+      return { level, currentXP, neededForNext, progressPercent, isMax, totalXP };
+    }
+
+    function getUserByEmail(email) {
+      return USERS_CONFIG.find(u => u.email.toLowerCase() === (email || "").toLowerCase());
+    }
+
+    function getUserByName(name) {
+      const normalized = (name || "").trim().toLowerCase();
+      return USERS_CONFIG.find(u => u.name.toLowerCase() === normalized);
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = `fixed bottom-5 right-5 z-50 rpg-card px-4 py-3 rounded-xl text-sm shadow-2xl ${
+        isError ? "border-red-500 text-red-200" : "border-amber-400/60 text-amber-100"
+      }`;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    // =========================================================================
+    // LOGIN E AUTENTICAÇÃO
+    // =========================================================================
+    const datalist = document.getElementById("users-datalist");
+    USERS_CONFIG.forEach(u => {
+      const opt = document.createElement("option");
+      opt.value = u.name;
+      datalist.appendChild(opt);
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("login-name").value;
+      const password = document.getElementById("login-password").value;
+      const errorBox = document.getElementById("login-error");
+      const btn = document.getElementById("login-btn");
+
+      errorBox.classList.add("hidden");
+      const userConfig = getUserByName(nameInput);
+
+      if (!userConfig) {
+        errorBox.textContent = `Usuário "${nameInput}" não encontrado na lista configurada no sistema.`;
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Conectando...";
+
+      try {
+        await signInWithEmailAndPassword(auth, userConfig.email, password);
+        document.getElementById("login-password").value = "";
+      } catch (err) {
+        errorBox.textContent = "Falha no login: verifique a senha ou se a conta existe no Firebase Auth.";
+        errorBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar na Guilda";
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, async (firebaseUser) => {
+      clearSubscriptions();
+
+      if (!firebaseUser) {
+        state.currentUser = null;
+        document.getElementById("app-screen").classList.add("hidden");
+        document.getElementById("login-screen").classList.remove("hidden");
+        return;
+      }
+
+      const cfg = getUserByEmail(firebaseUser.email);
+      if (!cfg) {
+        await signOut(auth);
+        alert("Este e-mail autenticado no Firebase não está vinculado a um perfil no código do sistema.");
+        return;
+      }
+
+      state.currentUser = { ...cfg, uid: firebaseUser.uid };
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("app-screen").classList.remove("hidden");
+
+      updateHeader();
+      setupAdminVisibility();
+      subscribeToFirestore();
+      switchTab(state.activeTab === "admin" && state.currentUser.role !== "admin" ? "profile" : state.activeTab);
+    });
+
+    function clearSubscriptions() {
+      state.unsubscribers.forEach(unsub => unsub());
+      state.unsubscribers = [];
+    }
+
+    function subscribeToFirestore() {
+      const unsubTasks = onSnapshot(collection(db, "tasks"), (snap) => {
+        state.tasks = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        renderActiveTab();
+      });
+
+      const unsubCompletions = onSnapshot(collection(db, "completions"), (snap) => {
+        state.completions = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => new Date(b.completedAt || 0) - new Date(a.completedAt || 0));
+        updateHeaderXP();
+        renderActiveTab();
+      });
+
+      const unsubProfiles = onSnapshot(collection(db, "profiles"), (snap) => {
+        const map = {};
+        snap.docs.forEach(d => {
+          map[d.id.toLowerCase()] = d.data();
+        });
+        state.profiles = map;
+        updateHeaderXP();
+        renderActiveTab();
+      });
+
+      state.unsubscribers.push(unsubTasks, unsubCompletions, unsubProfiles);
+    }
+
+    // =========================================================================
+    // MÉTRICAS E CÁLCULOS
+    // =========================================================================
+    function getUserStats(email) {
+      const now = new Date();
+      const todayKey = getLocalDateKey(now);
+      const monthKey = getLocalMonthKey(now);
+      const weekStart = getStartOfWeek(now);
+      const weekEnd = getEndOfWeek(now);
+
+      const userCompletions = state.completions.filter(
+        c => (c.completedByEmail || "").toLowerCase() === email.toLowerCase()
+      );
+
+      let dailyCount = 0, dailyPoints = 0;
+      let weeklyCount = 0, weeklyPoints = 0;
+      let monthlyCount = 0, monthlyPoints = 0;
+      let totalCount = 0, totalPointsFromLogs = 0;
+
+      for (const c of userCompletions) {
+        const pts = Number(c.points) || 0;
+        const cDate = new Date(c.completedAt);
+
+        totalCount++;
+        totalPointsFromLogs += pts;
+
+        if (c.dateKey === todayKey) {
+          dailyCount++;
+          dailyPoints += pts;
+        }
+        if (cDate >= weekStart && cDate <= weekEnd) {
+          weeklyCount++;
+          weeklyPoints += pts;
+        }
+        if (c.monthKey === monthKey) {
+          monthlyCount++;
+          monthlyPoints += pts;
+        }
+      }
+
+      // Pontuação total acumulada do perfil (persistida em profiles/{email}, com fallback aos logs)
+      const profileDoc = state.profiles[email.toLowerCase()];
+      const totalPoints = profileDoc && typeof profileDoc.totalPoints === "number"
+        ? profileDoc.totalPoints
+        : totalPointsFromLogs;
+
+      return {
+        dailyCount, dailyPoints,
+        weeklyCount, weeklyPoints,
+        monthlyCount, monthlyPoints,
+        totalCount, totalPoints
+      };
+    }
+
+    function getMonthlyRankPosition(email) {
+      const sorted = [...USERS_CONFIG]
+        .map(u => ({ email: u.email, points: getUserStats(u.email).monthlyPoints }))
+        .sort((a, b) => b.points - a.points);
+      const idx = sorted.findIndex(u => u.email.toLowerCase() === email.toLowerCase());
+      return idx >= 0 ? idx + 1 : "-";
+    }
+
+    function updateHeader() {
+      const u = state.currentUser;
+      document.getElementById("header-user-avatar").textContent = u.avatar;
+      document.getElementById("header-user-name").textContent = u.name;
+      const roleBadge = document.getElementById("header-user-role");
+      roleBadge.textContent = u.role === "admin" ? "Admin" : "Usuário";
+      roleBadge.className = `text-[10px] px-2 py-0.5 rounded-full uppercase font-bold ${
+        u.role === "admin" ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-sky-500/20 text-sky-300 border border-sky-500/40"
+      }`;
+      document.getElementById("header-date-label").textContent = new Date().toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+      updateHeaderXP();
+    }
+
+    function updateHeaderXP() {
+      if (!state.currentUser) return;
+      const stats = getUserStats(state.currentUser.email);
+      document.getElementById("header-user-xp").textContent = `${stats.totalPoints} XP total`;
+    }
+
+    function setupAdminVisibility() {
+      const adminBtn = document.getElementById("admin-tab-btn");
+      if (state.currentUser?.role === "admin") {
+        adminBtn.classList.remove("hidden");
+      } else {
+        adminBtn.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO DE ABAS
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        if (tab === "admin" && state.currentUser?.role !== "admin") return;
+        switchTab(tab);
+      });
+    });
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("border-amber-400", active);
+        btn.classList.toggle("text-amber-300", active);
+        btn.classList.toggle("border-transparent", !active);
+        btn.classList.toggle("text-slate-400", !active);
+      });
+
+      document.querySelectorAll(".tab-content").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      if (!state.currentUser) return;
+      switch (state.activeTab) {
+        case "profile": renderProfileTab(); break;
+        case "tasks": renderTasksTab(); break;
+        case "completed": renderCompletedTab(); break;
+        case "stats": renderStatsTab(); break;
+        case "admin": renderAdminTab(); break;
+      }
+    }
+
+    // =========================================================================
+    // ABA 1: PERFIL RPG
+    // =========================================================================
+    function renderProfileTab() {
+      const container = document.getElementById("tab-profile");
+      const u = state.currentUser;
+      const stats = getUserStats(u.email);
+      const totalLvl = calculateLevelData(stats.totalPoints, Infinity);
+      const monthlyLvl = calculateLevelData(stats.monthlyPoints, 10);
+      const monthlyRank = getMonthlyRankPosition(u.email);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Cartão de Personagem -->
+          <div class="rpg-card rounded-2xl p-6 flex flex-col items-center text-center">
+            <div class="w-24 h-24 rounded-full bg-amber-500/15 border-2 border-amber-400/60 flex items-center justify-center text-5xl mb-4 shadow-inner">
+              ${u.avatar}
+            </div>
+            <h2 class="font-rpg text-2xl font-bold text-amber-300">${escapeHtml(u.name)}</h2>
+            <p class="text-sm text-slate-300 mt-0.5">${escapeHtml(u.rpgClass)}</p>
+            <span class="mt-2 text-xs px-3 py-1 rounded-full ${
+              u.role === "admin" ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-sky-500/20 text-sky-300 border border-sky-500/40"
+            }">
+              Perfil: ${u.role === "admin" ? "Administrador" : "Usuário"}
+            </span>
+
+            <div class="w-full mt-6 pt-5 border-t border-slate-800 grid grid-cols-2 gap-3 text-center">
+              <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-800">
+                <div class="text-xs text-slate-400">Ranking Mensal</div>
+                <div class="font-rpg text-2xl font-bold text-amber-400 mt-1">#${monthlyRank}</div>
+              </div>
+              <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-800">
+                <div class="text-xs text-slate-400">Pontuação Total</div>
+                <div class="font-rpg text-2xl font-bold text-emerald-400 mt-1">${stats.totalPoints}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barras de Nível RPG & Estatísticas -->
+          <div class="lg:col-span-2 space-y-6">
+            <div class="rpg-card rounded-2xl p-6 space-y-6">
+              <h3 class="font-rpg text-lg text-amber-300 border-b border-slate-800 pb-2">Progressão de Níveis</h3>
+
+              <!-- Nível Total (Infinito) -->
+              <div>
+                <div class="flex flex-wrap justify-between items-end mb-2 gap-2">
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Nível Total (Infinito)</span>
+                    <div class="font-rpg text-2xl font-bold text-white">Nível ${totalLvl.level}</div>
+                  </div>
+                  <div class="text-sm text-slate-300 font-medium">
+                    ${totalLvl.currentXP} / ${totalLvl.neededForNext} XP para o Nível ${totalLvl.level + 1}
+                  </div>
+                </div>
+                <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                  <div class="xp-bar-fill h-full rounded-full" style="width: ${totalLvl.progressPercent}%"></div>
+                </div>
+                <div class="text-xs text-slate-400 mt-1 text-right">${totalLvl.progressPercent}% do próximo nível</div>
+              </div>
+
+              <!-- Nível Mensal (Até Nível 10) -->
+              <div>
+                <div class="flex flex-wrap justify-between items-end mb-2 gap-2">
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-teal-400 font-semibold">Nível Mensal (Reseta todo mês • Máx. 10)</span>
+                    <div class="font-rpg text-2xl font-bold text-white">
+                      Nível ${monthlyLvl.level} ${monthlyLvl.isMax ? '<span class="text-xs bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full ml-1">MÁXIMO</span>' : ""}
+                    </div>
+                  </div>
+                  <div class="text-sm text-slate-300 font-medium">
+                    ${monthlyLvl.isMax
+                      ? `Nível máximo atingido (${stats.monthlyPoints} XP no mês)`
+                      : `${monthlyLvl.currentXP} / ${monthlyLvl.neededForNext} XP para o Nível ${monthlyLvl.level + 1}`
+                    }
+                  </div>
+                </div>
+                <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                  <div class="xp-bar-monthly h-full rounded-full" style="width: ${monthlyLvl.progressPercent}%"></div>
+                </div>
+                <div class="text-xs text-slate-400 mt-1 text-right">
+                  XP acumulado neste mês: <strong class="text-teal-300">${stats.monthlyPoints} XP</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Estatísticas Pessoais -->
+            <div class="rpg-card rounded-2xl p-6">
+              <h3 class="font-rpg text-lg text-amber-300 border-b border-slate-800 pb-2 mb-4">Estatísticas Pessoais de Missões</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+                  <div class="text-xs text-slate-400">Hoje</div>
+                  <div class="text-xl font-bold text-white mt-1">${stats.dailyCount} <span class="text-xs font-normal text-slate-400">tarefas</span></div>
+                  <div class="text-xs text-amber-400 mt-0.5">+${stats.dailyPoints} XP</div>
+                </div>
+                <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+                  <div class="text-xs text-slate-400">Esta Semana</div>
+                  <div class="text-xl font-bold text-white mt-1">${stats.weeklyCount} <span class="text-xs font-normal text-slate-400">tarefas</span></div>
+                  <div class="text-xs text-amber-400 mt-0.5">+${stats.weeklyPoints} XP</div>
+                </div>
+                <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+                  <div class="text-xs text-slate-400">Este Mês</div>
+                  <div class="text-xl font-bold text-white mt-1">${stats.monthlyCount} <span class="text-xs font-normal text-slate-400">tarefas</span></div>
+                  <div class="text-xs text-teal-400 mt-0.5">+${stats.monthlyPoints} XP</div>
+                </div>
+                <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800">
+                  <div class="text-xs text-slate-400">Total Geral</div>
+                  <div class="text-xl font-bold text-white mt-1">${stats.totalCount} <span class="text-xs font-normal text-slate-400">tarefas</span></div>
+                  <div class="text-xs text-emerald-400 mt-0.5">+${stats.totalPoints} XP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ABA 2: TAREFAS DIÁRIAS
+    // =========================================================================
+    function formatSchedule(task) {
+      if (task.scheduleType === "fixo") {
+        return `⏰ Fixo: ${task.scheduleValue || "--:--"}`;
+      }
+      return `🌤️ Turno: ${task.scheduleValue || "-"}`;
+    }
+
+    function formatDays(daysArr) {
+      if (!Array.isArray(daysArr) || daysArr.length === 0) return "Sem dias definidos";
+      if (daysArr.length === 7) return "Todos os dias";
+      return [...daysArr].sort((a, b) => a - b).map(d => DAYS_LABELS[d]).join(", ");
+    }
+
+    function formatAssignees(emails) {
+      if (!Array.isArray(emails) || emails.length === 0) return "Ninguém atribuído";
+      return emails.map(em => getUserByEmail(em)?.name || em).join(", ");
+    }
+
+    function renderTasksTab() {
+      const container = document.getElementById("tab-tasks");
+      const today = new Date();
+      const todayKey = getLocalDateKey(today);
+      const todayDow = today.getDay();
+
+      if (state.tasks.length === 0) {
+        container.innerHTML = `
+          <div class="rpg-card rounded-2xl p-8 text-center text-slate-400">
+            <div class="text-4xl mb-2">📜</div>
+            <p>Nenhuma tarefa cadastrada no quadro da guilda ainda.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const cardsHtml = state.tasks.map(task => {
+        const todayCompletion = state.completions.find(
+          c => c.taskId === task.id && c.dateKey === todayKey
+        );
+        const isDone = Boolean(todayCompletion);
+        const isScheduledToday = Array.isArray(task.daysOfWeek) && task.daysOfWeek.includes(todayDow);
+        const isAssignedToMe = Array.isArray(task.assignedTo) &&
+          task.assignedTo.some(em => em.toLowerCase() === state.currentUser.email.toLowerCase());
+
+        return `
+          <div class="rpg-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+            isDone ? "border-emerald-500/40 bg-emerald-950/15" : isAssignedToMe ? "rpg-gold-border" : ""
+          }">
+            <div class="flex items-start gap-3.5">
+              <label class="mt-1 cursor-pointer flex items-center">
+                <input
+                  type="checkbox"
+                  class="task-complete-checkbox w-5 h-5 accent-amber-500 rounded cursor-pointer"
+                  data-task-id="${escapeHtml(task.id)}"
+                  ${isDone ? "checked disabled" : ""}
+                />
+              </label>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-semibold text-base ${isDone ? "line-through text-slate-400" : "text-white"}">
+                    ${escapeHtml(task.name)}
+                  </h3>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    +${Number(task.points) || 0} XP
+                  </span>
+                  ${isScheduledToday
+                    ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Hoje</span>`
+                    : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Outro dia</span>`
+                  }
+                  ${isAssignedToMe
+                    ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Sua Missão</span>`
+                    : ""
+                  }
+                </div>
+
+                <div class="text-xs text-slate-300 mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+                  <span>👥 <strong>Atribuído a:</strong> ${escapeHtml(formatAssignees(task.assignedTo))}</span>
+                  <span>📅 <strong>Dias:</strong> ${escapeHtml(formatDays(task.daysOfWeek))}</span>
+                  <span>${escapeHtml(formatSchedule(task))}</span>
+                </div>
+
+                ${isDone ? `
+                  <div class="text-xs text-emerald-300 mt-2 bg-emerald-950/40 inline-block px-2.5 py-1 rounded-lg border border-emerald-500/30">
+                    ✅ Concluída hoje por <strong>${escapeHtml(todayCompletion.completedByName)}</strong> em ${formatDateTimeBR(todayCompletion.completedAt)}
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <h2 class="font-rpg text-xl text-amber-300">Mural de Missões Diárias</h2>
+            <p class="text-xs text-slate-400">Exibindo todas as tarefas cadastradas. Marque o checkbox ao concluir para ganhar XP.</p>
+          </div>
+        </div>
+        <div class="space-y-3">${cardsHtml}</div>
+      `;
+
+      container.querySelectorAll(".task-complete-checkbox").forEach(cb => {
+        cb.addEventListener("change", async (e) => {
+          if (!e.target.checked) return;
+          const taskId = e.target.dataset.taskId;
+          e.target.disabled = true;
+          await completeTaskToday(taskId);
+        });
+      });
+    }
+
+    async function completeTaskToday(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      const now = new Date();
+      const todayKey = getLocalDateKey(now);
+
+      // Evita duplicação caso já tenha sido concluída hoje
+      const alreadyDone = state.completions.some(c => c.taskId === taskId && c.dateKey === todayKey);
+      if (alreadyDone) {
+        showToast("Esta tarefa já foi concluída hoje!", true);
+        renderTasksTab();
+        return;
+      }
+
+      const pts = Number(task.points) || 0;
+      const u = state.currentUser;
+
+      try {
+        const batch = writeBatch(db);
+        const completionRef = doc(collection(db, "completions"));
+        batch.set(completionRef, {
+          taskId: task.id,
+          taskName: task.name,
+          assignedTo: task.assignedTo || [],
+          daysOfWeek: task.daysOfWeek || [],
+          scheduleType: task.scheduleType || "turno",
+          scheduleValue: task.scheduleValue || "",
+          points: pts,
+          completedByEmail: u.email,
+          completedByName: u.name,
+          dateKey: todayKey,
+          monthKey: getLocalMonthKey(now),
+          yearKey: getLocalYearKey(now),
+          completedAt: now.toISOString(),
+          createdAt: serverTimestamp()
+        });
+
+        const profileRef = doc(db, "profiles", u.email.toLowerCase());
+        batch.set(profileRef, {
+          name: u.name,
+          email: u.email.toLowerCase(),
+          totalPoints: increment(pts),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        await batch.commit();
+        showToast(`Missão "${task.name}" concluída! +${pts} XP para ${u.name}!`);
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao salvar conclusão no Firebase.", true);
+        renderTasksTab();
+      }
+    }
+
+    // =========================================================================
+    // ABA 3: CONCLUÍDOS E PENDENTES
+    // =========================================================================
+    function renderCompletedTab() {
+      const container = document.getElementById("tab-completed");
+      const { period, profile, dayDate } = state.completedFilters;
+
+      const refDate = parseDateFromKey(dayDate || getLocalDateKey(new Date()));
+      const refDayKey = getLocalDateKey(refDate);
+      const refMonthKey = getLocalMonthKey(refDate);
+      const refYearKey = getLocalYearKey(refDate);
+      const weekStart = getStartOfWeek(refDate);
+      const weekEnd = getEndOfWeek(refDate);
+
+      // Filtragem das Concluídas
+      const filteredCompletions = state.completions.filter(c => {
+        if (profile !== "all" && (c.completedByEmail || "").toLowerCase() !== profile.toLowerCase()) {
+          return false;
+        }
+        const cDate = new Date(c.completedAt);
+        if (period === "day") return c.dateKey === refDayKey;
+        if (period === "week") return cDate >= weekStart && cDate <= weekEnd;
+        if (period === "month") return c.monthKey === refMonthKey;
+        if (period === "year") return c.yearKey === refYearKey;
+        return true;
+      });
+
+      // Tarefas Pendentes (sempre atreladas ao usuário logado)
+      const myEmail = state.currentUser.email.toLowerCase();
+      const myTasks = state.tasks.filter(t =>
+        Array.isArray(t.assignedTo) && t.assignedTo.some(em => em.toLowerCase() === myEmail)
+      );
+
+      const pendingItems = [];
+      if (period === "day") {
+        const dow = refDate.getDay();
+        myTasks.forEach(t => {
+          if (Array.isArray(t.daysOfWeek) && t.daysOfWeek.includes(dow)) {
+            const done = state.completions.some(c => c.taskId === t.id && c.dateKey === refDayKey);
+            if (!done) {
+              pendingItems.push({ task: t, pendingInfo: `Pendente em ${formatDateBR(refDayKey)} (${DAYS_LABELS[dow]})` });
+            }
+          }
+        });
+      } else if (period === "week") {
+        // Verifica cada dia da semana selecionada até hoje (ou toda a semana)
+        myTasks.forEach(t => {
+          const pendingDays = [];
+          for (let offset = 0; offset < 7; offset++) {
+            const d = new Date(weekStart);
+            d.setDate(weekStart.getDate() + offset);
+            const dKey = getLocalDateKey(d);
+            if (Array.isArray(t.daysOfWeek) && t.daysOfWeek.includes(d.getDay())) {
+              const done = state.completions.some(c => c.taskId === t.id && c.dateKey === dKey);
+              if (!done) pendingDays.push(`${DAYS_LABELS[d.getDay()]} (${formatDateBR(dKey)})`);
+            }
+          }
+          if (pendingDays.length > 0) {
+            pendingItems.push({ task: t, pendingInfo: `Pendente na semana: ${pendingDays.join(", ")}` });
+          }
+        });
+      } else {
+        // Mês ou Ano: verifica tarefas do usuário que não foram concluídas no dia de referência ou no período
+        myTasks.forEach(t => {
+          const doneInPeriod = state.completions.some(c => {
+            if (c.taskId !== t.id) return false;
+            return period === "month" ? c.monthKey === refMonthKey : c.yearKey === refYearKey;
+          });
+          const doneToday = state.completions.some(c => c.taskId === t.id && c.dateKey === getLocalDateKey(new Date()));
+          if (!doneInPeriod || !doneToday) {
+            pendingItems.push({
+              task: t,
+              pendingInfo: !doneInPeriod
+                ? `Nenhuma conclusão registrada neste ${period === "month" ? "mês" : "ano"}`
+                : `Pendente hoje (${formatDateBR(getLocalDateKey(new Date()))})`
+            });
+          }
+        });
+      }
+
+      const profileOptions = USERS_CONFIG.map(u => `
+        <option value="${escapeHtml(u.email)}" ${profile === u.email ? "selected" : ""}>${escapeHtml(u.name)}</option>
+      `).join("");
+
+      const completedCards = filteredCompletions.length === 0
+        ? `<div class="rpg-card rounded-xl p-5 text-sm text-slate-400 text-center">Nenhuma tarefa concluída para os filtros selecionados.</div>`
+        : filteredCompletions.map(c => `
+          <div class="rpg-card rounded-xl p-4 border-emerald-500/35">
+            <div class="flex flex-wrap justify-between items-start gap-2">
+              <h4 class="font-semibold text-white text-base">✅ ${escapeHtml(c.taskName)}</h4>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                +${Number(c.points) || 0} XP
+              </span>
+            </div>
+            <div class="text-xs text-slate-300 mt-2 space-y-1">
+              <div>👤 <strong>Concluído por:</strong> ${escapeHtml(c.completedByName)} (${escapeHtml(c.completedByEmail)})</div>
+              <div>🕒 <strong>Data/Hora da Conclusão:</strong> ${formatDateTimeBR(c.completedAt)}</div>
+              <div>👥 <strong>Atribuído a:</strong> ${escapeHtml(formatAssignees(c.assignedTo))}</div>
+              <div>📅 <strong>Dias programados:</strong> ${escapeHtml(formatDays(c.daysOfWeek))} • ${escapeHtml(formatSchedule(c))}</div>
+            </div>
+          </div>
+        `).join("");
+
+      const pendingCards = pendingItems.length === 0
+        ? `<div class="rpg-card rounded-xl p-5 text-sm text-slate-400 text-center">Você não possui tarefas pendentes neste filtro! 🎉</div>`
+        : pendingItems.map(({ task, pendingInfo }) => `
+          <div class="rpg-card rounded-xl p-4 border-amber-500/40">
+            <div class="flex flex-wrap justify-between items-start gap-2">
+              <h4 class="font-semibold text-white text-base">⏳ ${escapeHtml(task.name)}</h4>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                +${Number(task.points) || 0} XP
+              </span>
+            </div>
+            <div class="text-xs text-slate-300 mt-2 space-y-1">
+              <div class="text-amber-300">📌 <strong>Pendência:</strong> ${escapeHtml(pendingInfo)}</div>
+              <div>👥 <strong>Atribuído a:</strong> ${escapeHtml(formatAssignees(task.assignedTo))}</div>
+              <div>📅 <strong>Dias programados:</strong> ${escapeHtml(formatDays(task.daysOfWeek))} • ${escapeHtml(formatSchedule(task))}</div>
+            </div>
+          </div>
+        `).join("");
+
+      container.innerHTML = `
+        <!-- Filtros -->
+        <div class="rpg-card rounded-2xl p-4 flex flex-wrap items-end gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Período</label>
+            <select id="filter-period" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+              <option value="day" ${period === "day" ? "selected" : ""}>Dia</option>
+              <option value="week" ${period === "week" ? "selected" : ""}>Semana</option>
+              <option value="month" ${period === "month" ? "selected" : ""}>Mês</option>
+              <option value="year" ${period === "year" ? "selected" : ""}>Anual</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Data de referência</label>
+            <input id="filter-date" type="date" value="${escapeHtml(dayDate)}" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Perfil (para concluídas)</label>
+            <select id="filter-profile" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+              <option value="all" ${profile === "all" ? "selected" : ""}>Todos os perfis</option>
+              ${profileOptions}
+            </select>
+          </div>
+        </div>
+
+        <!-- Lista de Concluídas -->
+        <div class="space-y-3">
+          <h3 class="font-rpg text-lg text-emerald-300">Tarefas Concluídas (${filteredCompletions.length})</h3>
+          <div class="space-y-3">${completedCards}</div>
+        </div>
+
+        <!-- Lista de Pendentes -->
+        <div class="space-y-3 pt-2">
+          <h3 class="font-rpg text-lg text-amber-300">Suas Tarefas Pendentes — ${escapeHtml(state.currentUser.name)} (${pendingItems.length})</h3>
+          <div class="space-y-3">${pendingCards}</div>
+        </div>
+      `;
+
+      document.getElementById("filter-period").addEventListener("change", (e) => {
+        state.completedFilters.period = e.target.value;
+        renderCompletedTab();
+      });
+      document.getElementById("filter-date").addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.completedFilters.dayDate = e.target.value;
+          renderCompletedTab();
+        }
+      });
+      document.getElementById("filter-profile").addEventListener("change", (e) => {
+        state.completedFilters.profile = e.target.value;
+        renderCompletedTab();
+      });
+    }
+
+    // =========================================================================
+    // ABA 4: ESTATÍSTICAS E RANKING
+    // =========================================================================
+    function renderStatsTab() {
+      const container = document.getElementById("tab-stats");
+      const now = new Date();
+      const todayKey = getLocalDateKey(now);
+      const monthKey = getLocalMonthKey(now);
+
+      const globalDaily = state.completions.filter(c => c.dateKey === todayKey).length;
+      const globalMonthly = state.completions.filter(c => c.monthKey === monthKey).length;
+      const globalTotal = state.completions.length;
+
+      const userRows = USERS_CONFIG.map(u => {
+        const s = getUserStats(u.email);
+        return { user: u, ...s };
+      });
+
+      const tableRowsHtml = userRows.map(r => `
+        <tr class="border-t border-slate-800 hover:bg-slate-900/50">
+          <td class="py-3 px-3 font-medium text-white whitespace-nowrap">${r.user.avatar} ${escapeHtml(r.user.name)}</td>
+          <td class="py-3 px-3 text-center text-slate-200">${r.dailyCount}</td>
+          <td class="py-3 px-3 text-center text-amber-300 font-semibold">${r.dailyPoints}</td>
+          <td class="py-3 px-3 text-center text-slate-200">${r.weeklyCount}</td>
+          <td class="py-3 px-3 text-center text-amber-300 font-semibold">${r.weeklyPoints}</td>
+          <td class="py-3 px-3 text-center text-slate-200">${r.monthlyCount}</td>
+          <td class="py-3 px-3 text-center text-teal-300 font-semibold">${r.monthlyPoints}</td>
+          <td class="py-3 px-3 text-center text-slate-200">${r.totalCount}</td>
+          <td class="py-3 px-3 text-center text-emerald-300 font-semibold">${r.totalPoints}</td>
+        </tr>
+      `).join("");
+
+      // Ranking
+      const rp = state.rankingPeriod;
+      const ranked = [...userRows].sort((a, b) => {
+        if (rp === "daily") return b.dailyPoints - a.dailyPoints;
+        if (rp === "weekly") return b.weeklyPoints - a.weeklyPoints;
+        if (rp === "monthly") return b.monthlyPoints - a.monthlyPoints;
+        return b.totalPoints - a.totalPoints;
+      });
+
+      const medals = ["🥇", "🥈", "🥉"];
+      const rankingHtml = ranked.map((r, idx) => {
+        const pts = rp === "daily" ? r.dailyPoints : rp === "weekly" ? r.weeklyPoints : rp === "monthly" ? r.monthlyPoints : r.totalPoints;
+        const cnt = rp === "daily" ? r.dailyCount : rp === "weekly" ? r.weeklyCount : rp === "monthly" ? r.monthlyCount : r.totalCount;
+        const lvl = calculateLevelData(r.totalPoints).level;
+
+        return `
+          <div class="flex items-center justify-between bg-slate-900/70 border border-slate-800 rounded-xl px-4 py-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl w-8 text-center">${medals[idx] || `#${idx + 1}`}</span>
+              <div>
+                <div class="font-semibold text-white">${r.user.avatar} ${escapeHtml(r.user.name)}</div>
+                <div class="text-xs text-slate-400">Nível Total ${lvl} • ${cnt} tarefas no período</div>
+              </div>
+            </div>
+            <div class="font-rpg text-xl font-bold text-amber-400">${pts} XP</div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <!-- Resumo Geral -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rpg-card rounded-2xl p-5 text-center">
+            <div class="text-xs uppercase tracking-wider text-slate-400">Concluídas Hoje</div>
+            <div class="font-rpg text-3xl font-bold text-amber-300 mt-1">${globalDaily}</div>
+          </div>
+          <div class="rpg-card rounded-2xl p-5 text-center">
+            <div class="text-xs uppercase tracking-wider text-slate-400">Concluídas no Mês</div>
+            <div class="font-rpg text-3xl font-bold text-teal-300 mt-1">${globalMonthly}</div>
+          </div>
+          <div class="rpg-card rounded-2xl p-5 text-center">
+            <div class="text-xs uppercase tracking-wider text-slate-400">Total Histórico</div>
+            <div class="font-rpg text-3xl font-bold text-emerald-300 mt-1">${globalTotal}</div>
+          </div>
+        </div>
+
+        <!-- Tabela por Perfil -->
+        <div class="rpg-card rounded-2xl p-5 overflow-x-auto">
+          <h3 class="font-rpg text-lg text-amber-300 mb-4">Desempenho por Perfil</h3>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-xs uppercase text-slate-400 border-b border-slate-700">
+                <th class="py-2 px-3 text-left" rowspan="2">Perfil</th>
+                <th class="py-2 px-3 text-center border-b border-slate-800" colspan="2">Diário</th>
+                <th class="py-2 px-3 text-center border-b border-slate-800" colspan="2">Semanal</th>
+                <th class="py-2 px-3 text-center border-b border-slate-800" colspan="2">Mensal</th>
+                <th class="py-2 px-3 text-center border-b border-slate-800" colspan="2">Total</th>
+              </tr>
+              <tr class="text-[11px] text-slate-400">
+                <th class="py-1.5 px-2 text-center">Qtd</th>
+                <th class="py-1.5 px-2 text-center">Pts</th>
+                <th class="py-1.5 px-2 text-center">Qtd</th>
+                <th class="py-1.5 px-2 text-center">Pts</th>
+                <th class="py-1.5 px-2 text-center">Qtd</th>
+                <th class="py-1.5 px-2 text-center">Pts</th>
+                <th class="py-1.5 px-2 text-center">Qtd</th>
+                <th class="py-1.5 px-2 text-center">Pts</th>
+              </tr>
+            </thead>
+            <tbody>${tableRowsHtml}</tbody>
+          </table>
+        </div>
+
+        <!-- Ranking -->
+        <div class="rpg-card rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="font-rpg text-lg text-amber-300">🏆 Ranking da Guilda</h3>
+            <div class="flex gap-1.5 flex-wrap">
+              ${[
+                { id: "daily", label: "Diário" },
+                { id: "weekly", label: "Semanal" },
+                { id: "monthly", label: "Mensal" },
+                { id: "total", label: "Total" }
+              ].map(opt => `
+                <button
+                  data-rank-period="${opt.id}"
+                  class="rank-period-btn px-3 py-1 rounded-lg text-xs font-semibold border transition ${
+                    rp === opt.id
+                      ? "bg-amber-500 text-slate-950 border-amber-400"
+                      : "bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-400/50"
+                  }"
+                >${opt.label}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="space-y-2.5">${rankingHtml}</div>
+        </div>
+      `;
+
+      container.querySelectorAll(".rank-period-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.rankingPeriod = btn.dataset.rankPeriod;
+          renderStatsTab();
+        });
+      });
+    }
+
+    // =========================================================================
+    // ABA 5: CADASTRO DE TAREFAS (SOMENTE ADMIN)
+    // =========================================================================
+    function renderAdminTab() {
+      if (state.currentUser?.role !== "admin") return;
+      const container = document.getElementById("tab-admin");
+      const editingTask = state.editingTaskId
+        ? state.tasks.find(t => t.id === state.editingTaskId)
+        : null;
+
+      const selectedAssignees = editingTask ? (editingTask.assignedTo || []) : [];
+      const selectedDays = editingTask ? (editingTask.daysOfWeek || []) : [];
+      const schedType = editingTask ? editingTask.scheduleType : "turno";
+      const schedVal = editingTask ? editingTask.scheduleValue : "Manhã";
+
+      const tasksListHtml = state.tasks.length === 0
+        ? `<div class="text-sm text-slate-400 text-center py-6">Nenhuma tarefa cadastrada ainda.</div>`
+        : state.tasks.map(t => `
+          <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-white">
+                ${escapeHtml(t.name)}
+                <span class="ml-2 text-xs text-amber-300 font-bold">+${Number(t.points) || 0} XP</span>
+              </div>
+              <div class="text-xs text-slate-400 mt-1">
+                Atribuído: ${escapeHtml(formatAssignees(t.assignedTo))} •
+                Dias: ${escapeHtml(formatDays(t.daysOfWeek))} •
+                ${escapeHtml(formatSchedule(t))}
+              </div>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button data-edit-id="${escapeHtml(t.id)}" class="edit-task-btn px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold hover:bg-sky-500/30">
+                Editar
+              </button>
+              <button data-delete-id="${escapeHtml(t.id)}" class="delete-task-btn px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 border border-red-500/30 text-xs font-semibold hover:bg-red-500/30">
+                Excluir
+              </button>
+            </div>
+          </div>
+        `).join("");
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <!-- Formulário de Cadastro / Edição -->
+          <div class="lg:col-span-2 rpg-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-rpg text-lg text-amber-300">
+                ${editingTask ? "✏️ Editar Tarefa" : "➕ Cadastrar Nova Tarefa"}
+              </h3>
+              ${editingTask ? `
+                <button id="cancel-edit-btn" class="text-xs text-slate-400 hover:text-white underline">
+                  Cancelar edição
+                </button>
+              ` : ""}
+            </div>
+
+            <form id="admin-task-form" class="space-y-4">
+              <div>
+                <label class="block text-xs text-slate-300 font-semibold mb-1">Nome da Tarefa</label>
+                <input
+                  id="task-name"
+                  type="text"
+                  required
+                  value="${escapeHtml(editingTask?.name || "")}"
+                  placeholder="Ex: Lavar a louça"
+                  class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs text-slate-300 font-semibold mb-1.5">Atribuição (selecione um ou mais)</label>
+                <div class="space-y-1.5 bg-slate-900/70 p-3 rounded-lg border border-slate-800">
+                  ${USERS_CONFIG.map(u => `
+                    <label class="flex items-center gap-2 text-sm text-slate-200 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="task-assignee"
+                        value="${escapeHtml(u.email)}"
+                        class="accent-amber-500"
+                        ${selectedAssignees.includes(u.email) ? "checked" : ""}
+                      />
+                      <span>${u.avatar} ${escapeHtml(u.name)}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs text-slate-300 font-semibold">Dias da Semana</label>
+                  <button type="button" id="select-all-days-btn" class="text-xs text-amber-400 hover:underline">
+                    Marcar todos
+                  </button>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${DAYS_LABELS.map((lbl, idx) => `
+                    <label class="flex items-center gap-1.5 bg-slate-900/70 border border-slate-800 rounded-lg px-2 py-1.5 text-xs cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="task-day"
+                        value="${idx}"
+                        class="accent-amber-500"
+                        ${selectedDays.includes(idx) ? "checked" : ""}
+                      />
+                      <span>${lbl}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slate-300 font-semibold mb-1.5">Horário</label>
+                <div class="flex gap-4 mb-2">
+                  <label class="flex items-center gap-1.5 text-sm cursor-pointer">
+                    <input type="radio" name="schedule-type" value="fixo" class="accent-amber-500" ${schedType === "fixo" ? "checked" : ""} />
+                    Fixo
+                  </label>
+                  <label class="flex items-center gap-1.5 text-sm cursor-pointer">
+                    <input type="radio" name="schedule-type" value="turno" class="accent-amber-500" ${schedType === "turno" ? "checked" : ""} />
+                    Turno
+                  </label>
+                </div>
+
+                <div id="schedule-fixo-box" class="${schedType === "fixo" ? "" : "hidden"}">
+                  <input
+                    id="schedule-fixo-input"
+                    type="time"
+                    value="${schedType === "fixo" ? escapeHtml(schedVal) : "08:00"}"
+                    class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white"
+                  />
+                </div>
+
+                <div id="schedule-turno-box" class="${schedType === "turno" ? "" : "hidden"}">
+                  <select id="schedule-turno-input" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white">
+                    ${["Manhã", "Tarde", "Noite"].map(t => `
+                      <option value="${t}" ${schedType === "turno" && schedVal === t ? "selected" : ""}>${t}</option>
+                    `).join("")}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slate-300 font-semibold mb-1">Pontuação (XP)</label>
+                <input
+                  id="task-points"
+                  type="number"
+                  min="1"
+                  required
+                  value="${Number(editingTask?.points || 20)}"
+                  class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="w-full rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold py-2.5 text-sm transition"
+              >
+                ${editingTask ? "Salvar Alterações" : "Cadastrar Nova Tarefa"}
+              </button>
+            </form>
+          </div>
+
+          <!-- Lista de Tarefas Cadastradas -->
+          <div class="lg:col-span-3 rpg-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-rpg text-lg text-amber-300">Tarefas Cadastradas (${state.tasks.length})</h3>
+              <button id="new-task-reset-btn" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold hover:bg-amber-500/30">
+                + Cadastrar Novo
+              </button>
+            </div>
+            <div class="space-y-3">${tasksListHtml}</div>
+          </div>
+        </div>
+      `;
+
+      // Alternar Fixo / Turno
+      container.querySelectorAll('input[name="schedule-type"]').forEach(radio => {
+        radio.addEventListener("change", (e) => {
+          const isFixo = e.target.value === "fixo";
+          document.getElementById("schedule-fixo-box").classList.toggle("hidden", !isFixo);
+          document.getElementById("schedule-turno-box").classList.toggle("hidden", isFixo);
+        });
+      });
+
+      // Marcar todos os dias
+      document.getElementById("select-all-days-btn").addEventListener("click", () => {
+        const boxes = container.querySelectorAll('input[name="task-day"]');
+        const allChecked = [...boxes].every(b => b.checked);
+        boxes.forEach(b => (b.checked = !allChecked));
+      });
+
+      document.getElementById("new-task-reset-btn").addEventListener("click", () => {
+        state.editingTaskId = null;
+        renderAdminTab();
+      });
+
+      const cancelBtn = document.getElementById("cancel-edit-btn");
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", () => {
+          state.editingTaskId = null;
+          renderAdminTab();
+        });
+      }
+
+      // Salvar / Editar
+      document.getElementById("admin-task-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("task-name").value.trim();
+        const assignedTo = [...container.querySelectorAll('input[name="task-assignee"]:checked')].map(el => el.value);
+        const daysOfWeek = [...container.querySelectorAll('input[name="task-day"]:checked')].map(el => Number(el.value));
+        const scheduleType = container.querySelector('input[name="schedule-type"]:checked').value;
+        const scheduleValue = scheduleType === "fixo"
+          ? document.getElementById("schedule-fixo-input").value
+          : document.getElementById("schedule-turno-input").value;
+        const points = Number(document.getElementById("task-points").value);
+
+        if (assignedTo.length === 0) {
+          showToast("Selecione pelo menos um usuário atribuído.", true);
+          return;
+        }
+        if (daysOfWeek.length === 0) {
+          showToast("Selecione pelo menos um dia da semana.", true);
+          return;
+        }
+        if (scheduleType === "fixo" && !scheduleValue) {
+          showToast("Informe o horário fixo.", true);
+          return;
+        }
+
+        const payload = {
+          name,
+          assignedTo,
+          daysOfWeek,
+          scheduleType,
+          scheduleValue,
+          points,
+          updatedAt: serverTimestamp()
+        };
+
+        try {
+          if (state.editingTaskId) {
+            await updateDoc(doc(db, "tasks", state.editingTaskId), payload);
+            showToast("Tarefa atualizada com sucesso!");
+            state.editingTaskId = null;
+          } else {
+            await addDoc(collection(db, "tasks"), {
+              ...payload,
+              createdAt: serverTimestamp()
+            });
+            showToast("Nova tarefa cadastrada!");
+          }
+          renderAdminTab();
+        } catch (err) {
+          console.error(err);
+          showToast("Erro ao salvar tarefa no Firestore.", true);
+        }
+      });
+
+      // Botões Editar
+      container.querySelectorAll(".edit-task-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.editingTaskId = btn.dataset.editId;
+          renderAdminTab();
+        });
+      });
+
+      // Botões Excluir
+      container.querySelectorAll(".delete-task-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Tem certeza que deseja excluir esta tarefa?")) return;
+          try {
+            await deleteDoc(doc(db, "tasks", btn.dataset.deleteId));
+            if (state.editingTaskId === btn.dataset.deleteId) state.editingTaskId = null;
+            showToast("Tarefa excluída.");
+          } catch (err) {
+            console.error(err);
+            showToast("Erro ao excluir tarefa.", true);
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
